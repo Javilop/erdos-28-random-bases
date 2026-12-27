@@ -1,0 +1,629 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=15pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{1E3651}
+\definecolor{teal}{HTML}{006660}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Sharp upper envelopes for independent random additive bases},
+ pdfauthor={Javi Lopez},pdfsubject={Erdos problem 28}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Independent random bases}
+\fancyhead[R]{\small\color{navy}Erd\H{o}s problem 28}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\e}{\mathrm e}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy} Sharp upper envelopes for independent\\[3pt]
+random additive bases of order two\par}
+\vspace{7pt}
+Javi Lopez \quad $\cdot$ \quad 27 December 2026\\[2pt]
+{\small Mathematical development and drafting by Astra (OpenAI Codex)}
+\end{center}
+\begin{abstract}
+Let each nonnegative integer $j$ be included independently with
+probability $p_j\to0$. Almost surely, if the resulting set is an
+asymptotic basis of order two then the limsup of its ordered
+representation count divided by $\log n$ is at least $2\e$.
+A single profile attains this bound.
+Dubickas had obtained upper bounds with leading coefficient
+$2\e+\varepsilon$ for each fixed $\varepsilon>0$.
+For $p_j=O((\log j)^{-1/2})$ we characterize all
+nondecreasing upper bounds attainable almost surely by such bases,
+including the sharp second term $(2\e-1)\log\log n$.
+The construction allows arbitrary jumps in the proposed bound.
+Under power decay we also give a Poisson series test for prescribed
+levels on arbitrary sets of targets.
+\end{abstract}
+
+\section{Statements}
+
+Let $X_i$, $i\in\N=\{0,1,\dots\}$, be independent Bernoulli variables
+with deterministic parameters $p_i$. Put $A=\{i:X_i=1\}$ and write
+\[
+  Y_n=\sum_{0\le i<n-i}X_iX_{n-i},\qquad
+  r(n)=\sum_{i=0}^n X_iX_{n-i}=2Y_n+D_n ,
+\]
+where $D_n=X_{n/2}$ for even $n$ and $D_n=0$ otherwise.
+The basis event $\mathcal B$ means $r(n)>0$ for all sufficiently
+large $n$. A statement holding almost surely on $\mathcal B$ means
+that its failure together with $\mathcal B$ has probability zero.
+All profiles and target sequences are fixed before sampling. The
+null set may depend on them. All logarithms are natural. Define
+\[
+  H(k)=(k!)^{1/k},\qquad v(k)=\exp(-H(k))\qquad (k=1,2,\ldots).
+\]
+
+\begin{theorem}\label{main}
+For every profile with $p_n\to0$, almost surely on $\mathcal B$,
+\begin{equation}\label{first}
+           \limsup_{n\to\infty}\frac{r(n)}{\log n}\ \ge\ 2\e .
+\end{equation}
+For $p_n=O((\log n)^{-1/2})$ one has, almost surely on $\mathcal B$,
+\begin{equation}\label{second}
+    \limsup_{n\to\infty}
+    \frac{r(n)-2\e\log n}{\log\log n}\ \ge\ 2\e-1 .
+\end{equation}
+There is a single profile $p_n=O(\sqrt{\log n/n})$ yielding a basis
+and equality in both displays almost surely.
+\end{theorem}
+
+\begin{theorem}\label{envelope}
+For every nondecreasing sequence of positive integers $k_n$,
+the following conditions are equivalent.
+\begin{enumerate}
+\item Some profile $p_n=O((\log n)^{-1/2})$ gives
+$1\le r(n)<2k_n$ eventually with positive probability.
+\item Some profile $p_n=O(\sqrt{\log n/n})$ gives
+$1\le r(n)<2k_n$ eventually with probability one.
+\item $\sum_{n\ge1} v(k_n)<\infty$.
+\end{enumerate}
+Under $p_n=O(n^{-\delta})$ for some $\delta>0$ the necessity
+of the series condition holds even without monotonicity of $k_n$.
+\end{theorem}
+
+The assumptions concern independent choices, with no regularity or
+positivity required of the profile at individual indices. The
+Erd\H{o}s--Tur\'an question asks for unbounded representation counts
+for \emph{every} asymptotic basis~\cite{E41}. A universal deterministic
+logarithmic lower bound would conflict with Astronage's construction
+of a thin basis with $r(n)=O(\log n/\log\log n)$~\cite{As}.
+Theorems~\ref{main} and~\ref{envelope} concern a probabilistic
+subclass only.
+
+Erd\H{o}s~\cite{E54} constructed bases with logarithmic bounds.
+A particularly close antecedent is Dubickas~\cite[Theorem 1]{Du}.
+For each fixed $0<\varepsilon<1/2$ his construction gives a basis
+with a positive logarithmic lower bound and
+$r(n)\le(2\e+\varepsilon)\log n+O_\varepsilon(1)$.
+His proof uses independent trials and a summable upper-tail bound.
+Our question is what lower obstruction holds for \emph{all}
+independent profiles in the stated classes under the sole requirement
+of eventual coverage. We also seek a single profile at the leading
+constant and a test at finer scales. We do not impose his additional
+logarithmic lower bound.
+
+Erd\H{o}s and R\'enyi~\cite[Theorems 4 and 5]{ER} studied Poisson frequencies at
+fixed levels and normal approximation for growing means. T\'afula
+studied prescribed growth rates~\cite{Ta1,Ta2}. In particular
+\cite[Theorem 1.5]{Ta2} establishes infinitely many omissions in
+a specific independent model with a subcritical expected count.
+The finite random interval model of~\cite{GLLT} studies a different
+coverage threshold. Here the local comparison will be relative even
+at rare levels, and it will be averaged over pairs of targets
+when individual pairs need not be nearly independent.
+
+The balancing point $H(k)$ comes from equating the Poisson masses
+at zero and at $k$. By Stirling's formula
+\begin{equation}\label{stir}
+ H(k)=\frac{k}{\e}+\frac{\log(2\pi k)}{2\e}
+               +O\left(\frac{\log^2(2k)}{k}\right),\qquad
+ v(k)\asymp k^{-1/(2\e)}\e^{-k/\e}.
+\end{equation}
+In particular rounding $k$ by a bounded amount does not affect
+convergence. The upper endpoint $2k$ is convenient because
+$r(n)<2k$ is exactly $Y_n<k$ for either parity.
+
+\section{Two matchings}
+
+Each $Y_n$ counts occupied edges of a matching $E_n$. Write
+$q_{ab}=p_ap_b$ and set
+\[
+ \mu_n=\sum_{ab\in E_n}q_{ab},\qquad
+ Q_n=\sum_{ab\in E_n}q_{ab}^2,\qquad
+ S_{nm}=\sum_i p_i p_{n-i}p_{m-i}\quad(n\ne m),
+\]
+where the last sum runs over the indices $i$ incident to an
+edge of each matching. Put $\pi_\mu(s)=\e^{-\mu}\mu^s/s!$ with
+$0^0=1$.
+
+\begin{lemma}\label{relative}
+Assume $p_i\to0$ and fix $R\ge1$. Uniformly for sufficiently large
+$n$ and integers $0\le s\le R\mu_n$,
+\begin{equation}\label{local}
+ \Prob(Y_n=s)=\pi_{\mu_n}(s)\exp(O_R(Q_n)).
+\end{equation}
+For distinct sufficiently large $n,m$ and also $0\le t\le R\mu_m$,
+let $P_n=\Prob(Y_n=s)$, $P_m=\Prob(Y_m=t)$. Then
+\begin{equation}\label{cov}
+ \frac{|\Prob(Y_n=s,Y_m=t)-P_nP_m|}{P_nP_m}
+ \ \ll_R\ \sqrt{(s+1)(t+1)}\, S_{nm}
+           \exp\big(C_R(S_{nm}+Q_n+Q_m)\big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For~\eqref{local} abbreviate the edge probabilities by $q_a$,
+their sum by $\mu$, their maximum by $d$ and the sum of squares by
+$Q$. Since every edge has an endpoint at least $n/2$, we may assume
+$Rd\le 1/4$. The case $\mu=0$ is immediate. Independence on a
+matching gives the local probability as
+\[
+  \prod_a(1-q_a)\, e_s\big((q_a/(1-q_a))_a\big),
+\]
+where $e_s$ is the elementary symmetric polynomial. The product is
+$\exp(-\mu+O(Q))$ and the polynomial is at most
+$(\mu+2Q)^s/s!\le \e^{2RQ}\mu^s/s!$.
+For the opposite bound use $e_s(q)$. For $1\le j<s$,
+\[
+ 1-\frac{(j+1)e_{j+1}(q)}{\mu e_j(q)}
+ =\frac{\sum_a q_a^2 e_{j-1}(q_{\ne a})}{\mu e_j(q)}
+ \le \frac{jQ}{\mu(\mu-(j-1)d)} .
+\]
+Indeed $j e_j(q)\ge(\mu-(j-1)d)e_{j-1}(q)$ by extending subsets.
+Extending subsets also shows inductively that the required
+$e_j(q)$ are positive. The left side is at most $jd/\mu\le1/4$.
+Multiplication gives $s!e_s(q)/\mu^s\ge\exp(-O_R(Q))$,
+including $s=0,1$.
+
+For~\eqref{cov} start with independent copies of the vertex
+variables in the two matchings. Identify the two copies of each
+common vertex in turn. We first bound the generating function
+$G=\E z^{Y_n}w^{Y_m}$, $0\le z,w\le R$, at every intermediate
+stage, including for any submatchings with their own means
+$\mu'_n,\mu'_m$. We claim that
+\begin{equation}\label{gf}
+ G\le\exp\big(\mu'_n(z-1)+\mu'_m(w-1)+C_R S_{nm}\big).
+\end{equation}
+Before any identifications this follows from $1+u\le \e^u$.
+At a vertex $i$ common to the submatchings let $a=n-i$, $b=m-i$.
+These are distinct and both differ from $i$. Delete its two
+incident edges temporarily and put $F=z^{Y_n^-}w^{Y_m^-}$ for the
+remaining product. Write $X_a,X_b$ for the variables in the
+respective copies. Conditional on the other variables, identification
+changes the expectation by
+\[
+ p_i(1-p_i)(z-1)(w-1) X_aX_b F .
+\]
+In the law weighted by $F$, a vertex $u$ has conditional success
+probability at most $R^2p_u$ given all other vertices, since turning
+it on multiplies the weight by at most $R^2$ and the degree is
+at most two. If the multiplier is below one, the conditional
+probability only decreases. This argument also covers zero weights
+on the support of the weighted law. The normalizer is positive.
+Indeed, one can switch off all nondeterministic vertices at a
+positive probability cost in the finite graph, and no edge has
+both endpoints deterministically on.
+In particular $\E(X_aX_b F)\le R^4 p_a p_b\E F$.
+
+For $z,w\ge1$ the pre-identification expectation is at least
+$\E F$. For $z,w\le1$ it is at least
+$(1-p_ip_a)(1-p_ip_b)\E F\ge \E F/4$.
+Indeed in this case the two factors after integrating the copies of
+$i$ are $1-(1-z)p_iX_a$ and $1-(1-w)p_iX_b$. Under the weight
+$F$, condition first on all variables except $X_a$ and then
+average the second factor, using that conditional success
+probabilities are at most the original ones. The conditional
+bound uses the fact that now the weight is decreasing in each
+vertex. In the mixed case the
+change is nonpositive. Each identification thus costs at most a
+factor $1+C_R p_i p_a p_b$, proving~\eqref{gf}.
+
+Now set $z=s/\mu_n$ and $w=t/\mu_m$, taking zero if a mean is zero.
+For an indicator of $Y_n=s$, the change from switching on $i$ is
+\[
+  X_a(\ind_{\{Y_n^-=s-1\}}-\ind_{\{Y_n^-=s\}}),
+\]
+bounded in absolute value by $R X_a z^{-s} z^{Y_n^-}$, with
+$z^{-s}=1$ if $s=0$. In fact the only possible nonzero
+levels of $Y_n^-$ are $s$ and $s-1$ for this difference. When
+$s=0$ we use $0^0=1$ and the negative level is empty. Identification changes the expectation of the
+product of the two indicators by $p_i(1-p_i)$ times the expected
+product of their changes. Use the same estimate for $\E(X_aX_b F)$
+and~\eqref{gf} on the reduced matchings. Replacing reduced means
+by the original means in the exponent costs at most two in total.
+Summing the absolute changes shows that the numerator in~\eqref{cov}
+is at most
+\[
+ C_R S_{nm}\e^{C_R S_{nm}}
+        z^{-s}\e^{\mu_n(z-1)}w^{-t}\e^{\mu_m(w-1)}.
+\]
+By Stirling, $z^{-s}\e^{\mu_n(z-1)}\ll\sqrt{s+1}\,\pi_{\mu_n}(s)$,
+also at $s=0$. Apply~\eqref{local} to finish.
+\end{proof}
+
+\section{Averaging and the obstruction}
+
+Put $B(x)=\sum_{0\le i\le x}p_i$. If
+\begin{equation}\label{mass}
+             B(x)=O(\sqrt{x\log x})
+\end{equation}
+fails, then almost surely $\limsup r(n)/\log n=\infty$.
+Indeed along a deterministic sequence $x_j\to\infty$ with
+$B(x_j)\ge j\sqrt{x_j\log x_j}$ and $B(x_j)\ge j^2$,
+Chebyshev gives $|A\cap[0,x_j]|\ge B(x_j)/2$ eventually almost
+surely. Now $\sum_{n\le2x_j}r(n)\ge |A\cap[0,x_j]|^2$.
+
+Assume~\eqref{mass} and $p_n\to0$. For dyadic $N$ consider the odd
+integers in $[N,2N)$. Choose $C$ large and retain all these integers
+satisfying $\mu_n\le C\log N$. At least $N/3$ are retained since
+$\sum_{n<2N}\mu_n\le B(2N)^2$. Uniformly on the retained indices
+$Q_n=o(\log N)$ by the bound on the largest edge probability.
+If $p_i=O((\log i)^{-1/2})$, we can also require $Q_n\le C$
+and still retain at least $N/4$, increasing $C$ if needed. Indeed
+\[
+  \sum_{n<2N}Q_n\le\left(\sum_{i\le2N} p_i^2\right)^2
+    \ll \left(N^{1/4}+B(2N)/\sqrt{\log N}\right)^2\ll N ,
+\]
+where the split is at $N^{1/4}$. Denote the retained sets by $I_N$.
+We impose the extra retention test only when explicitly indicated.
+
+For $n\in I_N$ choose any event $F_n=\{Y_n=s_n\}$ with
+$0\le s_n\le R\mu_n$. Write $P_n=\Prob(F_n)$.
+For dyadic $N\le M$, uniformly in those choices,
+\begin{equation}\label{avg}
+ \sum_{\substack{n\in I_N,\ m\in I_M\\ n\ne m}}
+  \frac{|\Cov(\ind_{F_n},\ind_{F_m})|}{P_n P_m}
+                    \ll NM M^{-1/3}.
+\end{equation}
+For fixed $K$, the terms in $S_{nm}$ with $m-i<K$ contribute at most
+$K$, and the others at most $2\mu_n\sup_{j\ge K}p_j$.
+Thus $S_{nm}=o(\log M)$ uniformly as $M\to\infty$, first taking
+$K$ large. Also
+\[
+ \sum_{\substack{n\in I_N,\ m\in I_M\\ n\ne m}} S_{nm}
+ \le 2B(2M)\sum_{n\in I_N}\mu_n\ll N\log N\sqrt{M\log M}.
+\]
+In~\eqref{cov} the factor multiplying $S_{nm}$ is $M^{o(1)}$,
+which proves~\eqref{avg}.
+
+Two consequences will be useful. For any $J_N\subseteq I_N$
+and common weights $0<b_N\le P_n$ on $J_N$, put
+\[
+     Z_N=\sum_{n\in J_N}(b_N/P_n)\ind_{F_n}.
+\]
+The same argument permits weights bounded by a fixed constant
+multiple of $P_n$. Then
+\begin{equation}\label{variance}
+ \E Z_N=|J_N| b_N,\qquad
+ \Var Z_N\ll N b_N+(Nb_N)^2N^{-1/3}.
+\end{equation}
+If $|J_N|\gg N$ and $N b_N\gg N^\alpha$ for fixed $\alpha>0$,
+Chebyshev and Borel--Cantelli give $\gg N b_N$ occurrences in
+each such block eventually almost surely. This holds also on a
+deterministic subsequence of blocks. More generally, if
+$|J_N|\gg N$ and $\sum_N N b_N=\infty$, almost surely infinitely
+many events occur. Indeed for any finite interval of dyadic blocks
+starting at $N_0$ the sum of the $Z_N$ has mean $\asymp W$,
+$W=\sum_N Nb_N$, and variance $\ll W+N_0^{-1/3}W^2$ by~\eqref{avg}.
+The probability that no event occurs anywhere after $N_0$
+is $O(N_0^{-1/3})$ by letting the endpoint tend to infinity.
+The events of no further occurrence increase as $N_0$ increases.
+Letting $N_0$ tend to infinity proves the assertion.
+
+\paragraph{Critical levels.}
+For each retained $n$, suppose $k=k_n\asymp\log n$ is prescribed.
+If $\mu_n\le H(k)$ take $s_n=0$. Otherwise take
+$s_n=\max(k,\lceil\mu_n\rceil)$. In both cases $s_n\le 4\mu_n$
+for large $n$, since $H(k)\ge k/\e$. We have
+\begin{equation}\label{lower}
+                  P_n\gg v(k_n)\exp(-C_1 Q_n).
+\end{equation}
+For the zero event this follows from~\eqref{local}. For
+$H(k)<\mu_n\le k$, the Poisson mass at $k$ increases with its mean
+up to $k$, and equals $v(k)$ at $H(k)$. For $\mu_n>k$ the mass at
+$\lceil\mu_n\rceil$ is $\gg1/\sqrt{\log n}\gg v(k)$ by Stirling.
+As the retained targets are odd, each event is either an omission
+or a violation of the proposed upper bound $r(n)<2k_n$.
+
+Take $k_n=\lceil a\log n\rceil$ with $0<a<\e$.
+Equation~\eqref{lower} gives $P_n\ge N^{-a/\e-o(1)}$ uniformly.
+Taking $a/\e<\gamma<1$, use $b_N=N^{-\gamma}$ in the
+block argument. Almost surely there are infinitely many events,
+which on $\mathcal B$ must eventually be upper violations.
+A countable sequence $a\uparrow\e$ gives~\eqref{first}.
+
+\paragraph{Necessity for nondecreasing bounds.}
+Suppose $\sum_n v(k_n)=\infty$. We can increase $k_n$ to at least
+$\lceil\log(n+1)\rceil$ while keeping the series divergent.
+Indeed if the increase affects infinitely many $n$, then at each
+such $n$ monotonicity gives a partial sum for the new sequence at
+least $n v(\lceil\log(n+1)\rceil)\to\infty$.
+By condensation, $\sum_{N\ {\rm dyadic}} N v(k_{4N})=\infty$.
+Discard blocks with $k_{4N}>\lceil4\log(4N+1)\rceil$.
+Their contribution is summable by~\eqref{stir}.
+On all remaining blocks $k_n\asymp\log n$ for $N\le n<2N$.
+
+If the claimed eventual bounds hold with positive probability then
+$B(2N)=O(\sqrt{N\log N})$ along these blocks. Indeed on the event,
+\[
+ |A\cap[0,2N]|^2\le\sum_{n\le4N}r(n)
+             \le O_A(1)+2(4N+1) k_{4N}.
+\]
+An unbounded ratio $B(2N)/\sqrt{N\log N}$ along these blocks
+contradicts this almost surely by the same subsequence argument as
+for~\eqref{mass}. All the preceding block estimates use only
+$B(2N)$ on the blocks under consideration. Apply them there with
+$J_N=I_N$ and $Q_n\le C$. By~\eqref{lower} we may take
+$b_N=c\,v(k_{4N})$ for some fixed $c>0$. The divergent block
+argument gives infinitely many violations almost surely, a
+contradiction. This proves the necessity in Theorem~\ref{envelope}
+for nondecreasing bounds.
+
+\section{An attaining profile with arbitrary jumps}
+
+Suppose that $k_n$ is nondecreasing and $\sum v(k_n)<\infty$.
+Replace $k_n$ by $\min(k_n,\lceil 4\log(n+1)\rceil)$.
+This preserves monotonicity and convergence, and meeting the new
+bound suffices. Put $h_i=H(k_i)$ for $i\ge1$. This sequence is
+nondecreasing, since $H(k)$ is the geometric mean of $1,\dots,k$.
+We have $h_i=O(\log(2i))$ and $h_i\ge\log i$ eventually since
+$i\e^{-h_i}\to0$.
+Choose
+\[
+           p_0=0,\qquad
+           p_i=\min\{1,\sqrt{2h_i/(\pi i)}\}\quad(i\ge1).
+\]
+Write $w_{ni}=1/(\pi\sqrt{i(n-i)})$ for $1\le i<n$ and
+$W_n=\sum_{1\le i<n}w_{ni}$. Comparison with the integral
+on each side of the midpoint gives
+\[
+ W_n=1+O(n^{-1/2}),\qquad
+ \sum_{1\le i<n}w_{ni}\log\frac{n}{\min(i,n-i)}=O(1).
+\]
+For the first estimate the two endpoint integrals of length one
+are $O(n^{-1/2})$, and the integral on $(0,n)$ equals one by
+$x=n\sin^2\theta$. The second follows by integrating the
+decreasing function $x^{-1/2}\log(n/x)$ on $(0,n/2)$ and dividing
+by $\sqrt n$.
+
+The finitely many capped coordinates and removal of the diagonal
+change the mean by $o(1)$. Thus
+\begin{equation}\label{sandwich}
+ \sum_{1\le i<n} w_{ni} h_{\min(i,n-i)}-o(1)
+ \ \le\ \mu_n=\sum_{1\le i<n} w_{ni}\sqrt{h_i h_{n-i}}+o(1)
+ \ \le\ h_n+o(1).
+\end{equation}
+The left side uses monotonicity. To control the effect of jumps,
+put $g_j=h_j-\log j$. The two integral estimates and $g_j=O(\log(2j))$
+give
+\[
+ \mu_n\ge \log n-O(1)+
+         \sum_{1\le i<n}\frac{w_{ni}}{W_n}\,g_{\min(i,n-i)} .
+\]
+Jensen's inequality therefore yields
+\[
+ \e^{-\mu_n}\ll
+ \frac1n\sum_{1\le i\le n/2} w_{ni} i\,\e^{-h_i}.
+\]
+Summing first over $n\ge 2i$ costs a bounded factor because
+$\sum_{n\ge2i}(i/n) w_{ni}\ll\sqrt i\sum_{n\ge2i} n^{-3/2}\ll1$.
+Consequently $\sum_n\Prob(Y_n=0)\le\sum_n\e^{-\mu_n}<\infty$.
+
+For the other tail take $n$ sufficiently large and put $u_n=\sum_{ab\in E_n}q_{ab}/(1-q_{ab})$.
+We have $Q_n\le\mu_n\max_{j\ge n/2}p_j=o(1)$ and
+$u_n=\mu_n+O(Q_n)$. By the same symmetric polynomial bound
+as in Lemma~\ref{relative}, with $k=k_n$,
+\[
+ \Prob(Y_n\ge k)\le \e^{-\mu_n}\sum_{s\ge k}\frac{u_n^s}{s!}
+ \ll \e^{-u_n}\frac{u_n^k}{k!}\ll \e^{-h_n}.
+\]
+Indeed $u_n\le h_n+o(1)$, $h_n/k\to1/\e$, and the mass at $k$
+is increasing up to mean $k$. At $h_n$ that mass equals
+$\e^{-h_n}$, and increasing $h_n$ by $o(1)$ costs a factor
+$1+o(1)$ since $k/h_n\le\e$. Borel--Cantelli proves sufficiency
+in Theorem~\ref{envelope}.
+
+To finish Theorem~\ref{main}, take
+$k_n=\lceil\e\log n+(\e-\tfrac12)\log\log n\rceil$ for large $n$.
+Equation~\eqref{stir} gives $v(k_n)\asymp1/(n\log n)$, so necessity
+proves~\eqref{second}. Indeed if the second limsup were strictly
+smaller on a positive-probability subset of $\mathcal B$, then
+$r(n)<2k_n$ would hold eventually there. Adding $2\e\log\log\log n$ inside the ceiling
+gives a convergent series, comparable on a tail with
+$\sum 1/(n\log n(\log\log n)^2)$. Modify finitely many initial
+terms for positivity and monotonicity. The constructed profile
+attains both equalities almost surely.
+
+\section{A series test without regularity of the targets}
+
+Here we use the stronger pointwise assumption
+$p_i=O(i^{-\delta})$ for some $\delta>0$. Let $D$ be any fixed
+set of positive integers. Write $Z_n^*$ for a Poisson variable of
+mean $\mu_n$, used only to define deterministic probabilities.
+
+\begin{proposition}\label{series28}
+Suppose $\mu_n\le C\log n$ on a tail of $D$. Take arbitrary
+deterministic sets $K_n\subseteq[0,R\mu_n]\cap\N$ with $R$ fixed.
+Put $w_n=\Prob(Z_n^*\in K_n)$ and $W(x)=\sum_{n\in D,\,n\le x}w_n$.
+If $\sum_{n\in D}w_n<\infty$ then almost surely only finitely many
+$n\in D$ satisfy $Y_n\in K_n$. Otherwise almost surely
+\[
+           \#\{n\le x:n\in D,\ Y_n\in K_n\}\sim W(x).
+\]
+The same conclusion holds if one also requires $D_n=0$.
+\end{proposition}
+\begin{proof}
+For $n<m$ in $D$, the terms in $S_{nm}$ with
+$m-i\le m^\kappa$, $\kappa=\min(\delta/2,1/2)$, contribute
+$O(m^{\kappa-\delta})$, since $i\ge m-m^\kappa$.
+The rest contribute $O(\mu_n m^{-\kappa\delta})$.
+Also $Q_n\ll n^{-\delta}\log n$. Summing
+Lemma~\ref{relative} over prescribed levels, we obtain
+\[
+ \Prob(Y_n\in K_n)=w_n(1+O(n^{-\eta})),\qquad
+ |\Cov(\ind_{\{Y_n\in K_n\}},\ind_{\{Y_m\in K_m\}})|
+                   \ll w_n w_m m^{-\eta}
+\]
+for some $0<\eta<\min(1,\delta)$ and all large indices.
+For example one may take
+$\eta=\tfrac12\min(1,\delta-\kappa,\kappa\delta)$,
+absorbing powers of $\log m$.
+This proves the convergence assertion. If $W=W(x)\to\infty$,
+then $\sum_{n\in D,\,n\le x} w_n n^{-\eta}\ll W^{1-\eta}$
+by splitting at $W$ and using $w_n\le1$ below it. The count has
+expectation $W+O(W^{1-\eta})$ and variance $O(W^{2-\eta})$.
+The expected number lost by requiring $D_n=0$ is
+$O(W^{1-\eta})$, since the diagonal uses a variable independent of
+its own matching. At the first crossings of $W=j^{2/\eta}$
+the overshoot is at most one. Chebyshev for the count and Markov
+for the losses give summable probabilities of any fixed positive
+relative error. Take a countable sequence of errors tending to zero
+and interpolate both counts by monotonicity between crossings.
+\end{proof}
+
+\begin{corollary}\label{profile}
+For each fixed $D$, almost surely $r(n)>0$ eventually on $D$
+if and only if $\sum_{n\in D}\e^{-\mu_n}<\infty$.
+For any prescribed positive integers $k_n=O(\log n)$ on $D$,
+almost surely $1\le r(n)<2k_n$ eventually on $D$ if and only if
+\begin{equation}\label{profile-series}
+ \sum_{n\in D}\big(\e^{-\mu_n}+\Prob(Z_n^*\ge k_n)\big)<\infty .
+\end{equation}
+\end{corollary}
+\begin{proof}
+For the first assertion the probability of omission is at most
+$\e^{-\mu_n}$. In the divergent case restrict to $\mu_n\le 2\log n$
+and apply Proposition~\ref{series28} with $K_n=\{0\}$ and $D_n=0$.
+
+For the second assertion we can thus assume $\sum_{n\in D}
+\e^{-\mu_n}<\infty$. If $k_n\le C_0\log n$ and
+$\mu_n>(2C_0+16)\log n$ infinitely often, then on these indices
+both $Y_n$ and $Z_n^*$ fall below $k_n$ with probability at most
+$\e^{-\mu_n/8}$ by the usual Chernoff bound. The upper bound
+fails almost surely and the series diverges. Otherwise
+$\mu_n\ll\log n$ on a tail. For both variables the probability
+of exceeding $4\mu_n$ is at most
+$\exp(-(4\log4-3)\mu_n)$, a summable quantity. These Chernoff
+estimates follow by applying Markov to the exponential moment
+$\E z^{Y_n}\le \exp(\mu_n(z-1))$ for $z=1/2,4$ respectively,
+with equality in the moment formula for $Z_n^*$.
+Use Proposition~\ref{series28} on the integer levels from $k_n$
+through $4\mu_n$, allowing an empty interval.
+\end{proof}
+
+This proves the remaining assertion of Theorem~\ref{envelope}.
+Indeed if $\sum v(k_n)=\infty$ then it still diverges on
+$D=\{n:k_n\le4\log(n+1)\}$. For every $\mu\ge0$,
+\[
+           \e^{-\mu}+\Prob(\operatorname{Poisson}(\mu)\ge k)
+                   \ge v(k).
+\]
+Use the first term for $\mu\le H(k)$, and otherwise use monotonicity
+of the upper tail and its mass at $k$ when the mean is $H(k)$.
+Hence~\eqref{profile-series} diverges on $D$.
+
+\section{Frequency of large counts}
+
+\begin{corollary}\label{freq}
+Assume $p_i\to0$ and $B(x)=O(\sqrt{x\log x})$. For every fixed
+$1<a<\e$, almost surely on $\mathcal B$,
+\[
+ \#\{N\le n<2N:n\text{ odd},\ r(n)\ge2a\log n\}
+               \ge N^{a(1-\log a)-o(1)}
+\]
+as $N$ tends to infinity through powers of two. This exponent
+is sharp even if both parities are allowed in the count.
+\end{corollary}
+\begin{proof}
+Assume $\Prob(\mathcal B)>0$, and fix $0<\epsilon<1/2$.
+All but $o(N)$ of the odd targets in $[N,2N)$ have
+$\mu_n\ge(1-\epsilon)\log N$. Indeed otherwise there would be a
+fixed positive proportion on a dyadic subsequence with smaller
+means. These targets lie in $I_N$, using just the first retention
+criterion. By~\eqref{local} their omission probabilities are
+at least $N^{-1+\epsilon-o(1)}$, so~\eqref{variance}
+gives infinitely many omissions almost surely, a contradiction.
+
+Take the remaining targets in $I_N$, a positive proportion.
+Put $k_n=\lceil a\log n\rceil$ and
+$s_n=\max(k_n,\lceil\mu_n\rceil)$, so $s_n\le 6\mu_n$ eventually.
+Define $J(a,b)=a\log(a/b)-a+b$. By~\eqref{local}, Stirling
+and monotonicity of the Poisson mass at $k_n$ for means below $k_n$,
+\[
+ \Prob(Y_n=s_n)\ge N^{-J(a,1-\epsilon)-o(1)}.
+\]
+For means above $k_n$, use the mass at $\lceil\mu_n\rceil$ as
+before. Since $J(a,1)<1$, for sufficiently small $\epsilon>0$
+we can take $b_N=N^{-J(a,1-\epsilon)-\epsilon}$ in~\eqref{variance}
+and obtain the lower bound $N^{1-J(a,1-\epsilon)-\epsilon}$ up to
+a constant, eventually almost surely. Let $\epsilon$ decrease
+to zero through a sequence.
+
+For the attaining profile of Theorem~\ref{main},
+$B(x)=O(\sqrt{x\log x})$, and~\eqref{sandwich} gives
+$\mu_n\le(1+o(1))\log n$. On either parity, $r(n)\ge2a\log n$
+requires $Y_n\ge a\log n-1/2$. Apply Markov to $a^{Y_n}$ to
+bound its probability by $n^{-J(a,1)+o(1)}$.
+Another application of Markov followed by Borel--Cantelli on
+dyadic blocks gives an almost sure upper bound
+$N^{1-J(a,1)+o(1)}$ for the count.
+\end{proof}
+
+\paragraph{Scope and credit.}
+Javi Lopez coordinated this investigation. Astra (OpenAI Codex)
+developed the mathematics, wrote the paper and prepared finite
+checks. A further Codex agent reviewed the argument and sources.
+The zero-level part of the series test overlaps our earlier work
+on random bases for Erd\H{o}s problem 338. The distinguishing
+steps here are the relative estimates at positive levels, the
+averaged obstruction and the matching envelope construction.
+The proof is self-contained apart from standard elementary estimates.
+No formal verification or independent human review is claimed.
+
+\begin{thebibliography}{99}
+\bibitem{As} A. Astronage,
+\emph{A thin asymptotic basis with sublogarithmic representation
+function}, 2026, \href{https://hexagonmath.org/pdf/2612.00888v1}
+{Hexagon 2612.00888v1}.
+\bibitem{Du} A. Dubickas,
+\emph{A basis of finite and infinite sets with small representation function},
+Electron. J. Combin. \textbf{19} (2012), no.~1, P6,
+\href{https://doi.org/10.37236/13}{DOI}.
+\bibitem{E41} P. Erd\H{o}s and P. Tur\'an,
+\emph{On a problem of Sidon in additive number theory, and on some
+related problems}, J. London Math. Soc. \textbf{16} (1941),
+212--215, \href{https://doi.org/10.1112/jlms/s1-16.4.212}{DOI}.
+\bibitem{E54} P. Erd\H{o}s,
+\emph{On a problem of Sidon in additive number theory},
+Acta Sci. Math. (Szeged) \textbf{15} (1954), 255--259,
+\href{https://www.renyi.hu/~p_erdos/1954-04.pdf}{archive}.
+\bibitem{ER} P. Erd\H{o}s and A. R\'enyi,
+\emph{Additive properties of random sequences of positive integers},
+Acta Arith. \textbf{6} (1960), 83--110,
+\href{https://www.renyi.hu/~p_erdos/1960-02.pdf}{archive}.
+\bibitem{GLLT} A. Godbole, C. M. Lim, V. Lyzinski and N. Triantafillou,
+\emph{Sharp threshold asymptotics for the emergence of additive bases},
+\href{https://arxiv.org/abs/1110.1745}{arXiv:1110.1745}.
+\bibitem{Ta1} C. T\'afula,
+\emph{An extension of the Erd\H{o}s--Tetali theorem},
+\href{https://arxiv.org/abs/1807.10200}{arXiv:1807.10200}.
+\bibitem{Ta2} C. T\'afula,
+\emph{Representation functions with prescribed rates of growth},
+\href{https://arxiv.org/abs/2405.01530}{arXiv:2405.01530}.
+\end{thebibliography}
+
+\end{document}
