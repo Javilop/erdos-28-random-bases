@@ -1,5 +1,7 @@
 # Sharp upper envelopes for independent random additive bases of order two
 
+**28 December 2026. [How close to one must the inclusion probabilities be?](deletion/thinning.pdf)** Necessary summability conditions for a fixed floor and cap under independent sampling, with a sharp finite scale for dense target families at cap four. [Proof guide and checks](deletion/README.md) · [Earlier revision](https://github.com/Javilop/erdos-28-random-bases/tree/f6728417f5cccb310b9cf7626eb4f180315910cf).
+
 **Follow-up on dependent sampling, 28 December 2026.** [The new paper](dependence/paper.pdf) determines the sharp tradeoff between lower and upper logarithmic limits for two classes of dependent laws. It includes a model with exactly one uniform point in each growing interval. [Proof guide and checks](dependence/README.md) · [Second-order boundary](dependence/positive.pdf). The original independent result below remains available at [the reviewed revision](https://github.com/Javilop/erdos-28-random-bases/tree/1c08016c9534c83cc12da4474d4c190679ccc0a8).
 
 [Paper, eight pages](paper.pdf) · [LaTeX source](paper.tex) · [Finite checks](check.py) · [Sources and related work](SOURCES.md)

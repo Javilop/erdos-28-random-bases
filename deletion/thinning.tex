@@ -1,0 +1,567 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=15pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{18314D}
+\definecolor{teal}{HTML}{006660}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Random deletions from sets with bounded representation counts},pdfauthor={Javi Lopez},pdfsubject={Independent sampling and Erdos problem 28}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Random deletions and bounded representation counts}
+\fancyhead[R]{\small\color{navy}Erd\H{o}s problem 28}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\e}{\mathrm e}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\ceil}[1]{\lceil#1\rceil}
+\newcommand{\floor}[1]{\lfloor#1\rfloor}
+\DeclareMathOperator{\Var}{Var}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=9000\clubpenalty=9000
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}Random deletions from sets with\\[3pt]
+bounded representation counts\par}
+\vspace{7pt}
+Javi Lopez \quad $\cdot$ \quad 28 December 2026\\[2pt]
+{\small Mathematical development and drafting by Astra (OpenAI Codex)}
+\end{center}
+\begin{abstract}
+Let $A$ be a product random subset of the nonnegative integers
+with arbitrary inclusion probabilities. We give necessary
+summability conditions for positive probability of an eventual
+lower and upper bound on the ordered number of representations
+as a sum of two elements. Even if coverage is required only on
+the odd integers, at least $c_h\sqrt N$ sites in each sufficiently
+large band $[2^{-b}N,2N]$ must have very small deletion
+probabilities. The proof combines a generating-function bound on
+the frequency of low representation counts with a choice of one
+endpoint from each representation. A rectangular grid gives the
+sharp deletion scale $N^{-3/8}$ at cap four for general
+positive-density families of finite targets.
+\end{abstract}
+
+\section{A test for arbitrary inclusion probabilities}
+
+Write $\N_0=\{0,1,\ldots\}$ and
+\[
+ R_B(n)=\#\{(x,y)\in B^2:x+y=n\}.
+\]
+In particular a diagonal counts once. Let $A$ contain each
+$i\in\N_0$ independently with probability $p_i\in[0,1]$.
+Fix integers $h\ge2$ and $f\ge1$. We consider the event
+\begin{equation}\label{eq:event}
+ R_A(n)\le h\quad\text{for all sufficiently large }n,\qquad
+ R_A(n)\ge f\quad\text{for all sufficiently large }n\in T.
+\end{equation}
+The target set $T$ is fixed in advance. Put
+$\ell=\floor{h/2}$, $H=2\ell$ and $u=\ceil{f/2}$.
+
+\begin{theorem}\label{th:main}
+Choose one line of the following table and define $s=g-u+1$.
+\[
+ \begin{array}{ll}
+ \toprule
+ \text{condition on }T & g\\
+ \midrule
+ \text{contains all but }o(N)\text{ integers in }[0,N]&
+            \floor{(\sqrt H-1)^2/2}\\
+ \text{contains all but }o(N)\text{ odd integers in }[0,N]&
+            \ell-1\\
+ \abs{T\cap[N,2N]}\ge\rho N\text{ for all large dyadic }N&
+            \ell\\
+ \bottomrule
+ \end{array}
+\]
+Here $\rho>0$ is fixed. If $s\le0$, even deterministic sets
+cannot satisfy \eqref{eq:event}. Otherwise there are
+$\epsilon>0$ and an integer $b\ge1$ depending only on $h$
+and, in the last line, on $\rho$, with the following property.
+For $N=2^j$ let $q_j$ be the $(1+\floor{\epsilon\sqrt N})$-th
+smallest of the numbers
+\[
+              1-p_i,\qquad 2^{j-b}\le i\le2^{j+1},
+\]
+counting repetitions. If \eqref{eq:event} has positive probability
+then, starting at sufficiently large $j$,
+\begin{equation}\label{eq:test}
+             \sum_j 2^{j\gamma_s}q_j^s<\infty,
+       \qquad
+       \gamma_1=\tfrac12,\qquad \gamma_s=\tfrac34\quad(s\ge2).
+\end{equation}
+\end{theorem}
+
+For instance, take $f=1$. For full coverage at caps $6,7,8,9$
+and for odd coverage at caps $4,5$, the conclusion is
+$\sum_j 2^{j/2}q_j<\infty$. For full coverage at caps $10,11$
+it is $\sum_j 2^{3j/4}q_j^2<\infty$.
+In general, for $s\ge1$ the event has probability zero if
+\[
+       1-p_i\gg i^{-\gamma_s/s}(\log i)^{-1/s}
+       \quad\text{for all sufficiently large }i.
+\]
+Indeed each large summand in \eqref{eq:test} is then
+$\gg1/j$. The order statistic also permits up to
+$\floor{\epsilon\sqrt N}$ sites per band to have smaller deletion
+probabilities, including zero.
+
+The question of Erd\H{o}s and Tur\'an asks whether an asymptotic
+basis of order two must have unbounded representation function.
+The theorem gives an obstruction for random models approaching
+deterministic inclusion. It leaves the deterministic conjecture open,
+since all the $q_j$ may vanish. Previous results on logarithmic
+oscillations \cite{lopez} assume decay of the inclusion probabilities.
+The analytic input here uses the method of S\'andor \cite{sandor}
+and the density analysis of Konstantoulas \cite{kon} and Li and
+Zhang \cite{lz}. We include a uniform finite version because the
+set to which it is applied will depend on earlier random choices.
+
+\section{Many targets with few representations}
+
+\begin{lemma}\label{le:low}
+Let $B\subset\N_0$ be finite with $R_B(n)\le h$ for all $n$.
+For each line of Theorem~\ref{th:main}, at least $cN$ members of
+$T\cap[0,2N]$ have no diagonal in $B$ and at most $g$ unordered
+representations there. Here $c>0$ depends only on $h$ and, for
+the last line, $\rho$. The assertion holds for all sufficiently
+large dyadic $N$, uniformly over $B$.
+\end{lemma}
+
+\begin{proof}
+The last line follows by removing the diagonals. At most
+$\sqrt{h(2N+1)}$ elements of $B$ lie in $[0,N]$, by counting
+their ordered sums. We prove the first two lines.
+
+Write $F(z)=\sum_{b\in B}z^b$. For $0<t<1$ let $J$ have
+probabilities $(1-t)t^n$, $n\ge0$. Put
+$R=R_B(J)$ and $\mu=\E R=(1-t)F(t)^2$. Uniformly over $B$,
+\begin{equation}\label{eq:var}
+           \Var R\ge\mu-o_h(1),\qquad
+           \Prob(R>H)=O_h(\sqrt{1-t})\qquad (t\uparrow1).
+\end{equation}
+For the second assertion an exceptional value requires a diagonal,
+so its probability is at most $(1-t)F(t^2)$ and
+$F(t^2)^2\le h/(1-t^2)$.
+
+For the first assertion use the normalized circle norms at
+$z=\sqrt t\,\e^{i\theta}$. By Parseval and the triangle inequality,
+\[
+ \sqrt{\frac{\Var R}{1-t}}
+   =\left\|F(z)^2-\frac{\mu}{1-z}\right\|_2
+   \ge \|F(z)^2\|_1-\mu\|(1-z)^{-1}\|_1
+   \ge F(t)-O_h\left(\log\frac{2}{1-t}\right).
+\]
+Here $\|F(z)^2\|_1=F(t)$ by orthogonality. The logarithm follows
+by integrating the reciprocal of
+$\abs{1-z}\gg1-t+\abs{\theta}$ on $[-\pi,\pi]$ for $t\ge1/2$.
+Multiply by $\sqrt{1-t}$ and use $\mu\le h$ to get \eqref{eq:var}.
+
+For the first line take $a=2(g+1)$, so
+$(\sqrt H-1)^2<a\le H$. Then
+\[
+ \E[(R-a)(R-H)]
+ \ge \mu^2-(a+H-1)\mu+aH-o_h(1)
+ \ge aH-\frac{(a+H-1)^2}{4}-o_h(1).
+\]
+The constant is positive since $\sqrt H-\sqrt a<1$.
+The product is nonpositive on $[a,H]$ and bounded in absolute
+value in terms of $h$. By \eqref{eq:var}, the probability of
+$R<a$ is bounded below by a positive constant depending on $h$.
+
+For the second line, \eqref{eq:var} and
+$\E R^2\le H\mu+o_h(1)$ imply $\mu\le H-1+o_h(1)$.
+Also
+\[
+      \E[R\ind_{\{J\ {\rm even}\}}]-
+      \E[R\ind_{\{J\ {\rm odd}\}}]=(1-t)F(-t)^2\ge0.
+\]
+Since $\Prob(J\ {\rm odd})=t/(1+t)$ and $R\le H$ on odd
+indices, we get
+\[
+ \E[(H-R)\ind_{\{J\ {\rm odd}\}}]
+              \ge \tfrac12-o_h(1).
+\]
+Thus a positive probability is on odd indices with $R\le H-2$.
+
+In both arguments let $t=\exp(-C_h/N)$, taking the fixed $C_h$
+large enough that $\Prob(J>2N)$ is smaller than half the lower
+probability just obtained. Each atom has mass at most $C_h/N$.
+Hence there are $\gg_h N$ such indices up to $2N$.
+Removing the $O_h(\sqrt N)$ diagonal indices and the prescribed
+$o(N)$ exceptions still leaves the asserted number.
+\end{proof}
+
+\section{Choosing endpoints}
+
+For a finite set $B$ of integers let
+$d_B(u)=\abs{\{x:x,x+u\in B\}}$. A useful bound controls two
+large multiplicities on the same rectangle.
+
+\begin{lemma}\label{le:rectangle}
+Suppose $R_B(n)\le h$ for every $n$ and $m=\abs B$. For
+$D,E>0$, the number of triples $(x,u,v)$ with
+\[
+ x,x+u,x+v,x+u+v\in B,\qquad d_B(u)>D,\qquad d_B(v)>E
+\]
+is at most $h^2m^3/(DE)$.
+\end{lemma}
+
+\begin{proof}
+For any $F\subseteq B$,
+\begin{equation}\label{eq:energy}
+ \sum_u d_F(u)^2=\sum_n R_F(n)^2\le h\abs F^2 .
+\end{equation}
+The equality counts additive quadruples in two ways. For any
+sets of differences $U,V$, let $B_u=\{x:x,x+u\in B\}$.
+Cauchy--Schwarz and \eqref{eq:energy} give
+\[
+ \sum_{u\in U}\sum_{v\in V}d_{B_u}(v)
+ \le\sqrt{h\abs V}\sum_{u\in U}d_B(u)
+ \le hm\sqrt{\abs U\abs V}.
+\]
+Use the two threshold sets, of sizes at most $hm^2/D^2$
+and $hm^2/E^2$.
+\end{proof}
+
+Fix $D>0$. Discard each target with two distinct unordered
+off-diagonal representations $a+b=c+d$ for which
+$d_B(a-c)>D$ and $d_B(a-d)>D$. There are at most $h^2m^3/D^2$
+such targets by Lemma~\ref{le:rectangle} with
+$x=b$, $u=a-c$ and $v=a-d$. Each triple determines its sum.
+
+For each remaining target $n$ choose $v$ of its off-diagonal
+representations, using the same positive $v$ for all targets.
+Pair up these representations, leaving one singleton if needed.
+From each paired couple select one endpoint in each representation
+whose mutual difference has multiplicity at most $D$. This is
+possible by the exclusion just made. For the singleton choose
+either endpoint. Write $W_n$ for the resulting $v$-set. Distinct
+representations of the same sum are vertex-disjoint.
+
+For each $n$ at most $vm$ of the indexed sets $W_{n'}$ meet
+$W_n$, since a fixed vertex has at most $m$ partners. Moreover
+\begin{equation}\label{eq:large}
+     \#\{n':\abs{W_n\cap W_{n'}}>\ceil{v/2}\}
+                  \le\floor{v/2}D.
+\end{equation}
+Indeed this overlap must include one of the $\floor{v/2}$
+selected pairs $x,y$ of $W_n$. A target $n'$ using both has
+$n'-x,n'-y\in B$, giving at most $d_B(x-y)$ possibilities.
+These bounds count indices, so they allow repeated selected sets.
+
+\section{Deletion and overlap}
+
+We record an exponential form of the usual Janson bound
+\cite{janson}. For a finite indexed family of nonempty sets
+$W_i$, let $I_i$ indicate success of all the independent Bernoulli
+bits in $W_i$. Put $Z=\sum I_i$, $\mu=\E Z$, and
+\[
+ \Delta=\sum_{i,j:W_i\cap W_j\ne\varnothing}\E(I_iI_j),
+\]
+including ordered pairs and the diagonal. Then for $\mu>0$
+\begin{equation}\label{eq:janson}
+                    \Prob(Z=0)\le\exp(-\mu^2/(2\Delta)).
+\end{equation}
+Indeed let $\psi(t)=\E\e^{-tZ}$ and $Z_i'$ be the sum over
+sets disjoint from $W_i$. Expand
+$\e^{-t(Z-Z_i')}\ge1-t(Z-Z_i')$. Using independence of $I_i$
+from $Z_i'$ and the nonpositive covariance between the increasing
+$I_iI_j$ and decreasing $\e^{-tZ_i'}$ gives
+\[
+ \E(I_i\e^{-tZ})\ge
+ \left(\E I_i-t\sum_{j:W_i\cap W_j\ne\varnothing}\E(I_iI_j)\right)
+             \E\e^{-tZ_i'} .
+\]
+The covariance sign follows by conditioning one independent bit
+at a time, starting with the two-point inequality. We can replace
+the final expectation by $\psi(t)$ for a nonnegative coefficient,
+and for a negative one the resulting lower bound is automatic.
+Sum and integrate $-(\log\psi)'\ge\mu-t\Delta$ from zero to
+$\mu/\Delta$ to get \eqref{eq:janson}.
+
+Suppose that the choices above concern $M\ge\eta N$ targets,
+$m\le C\sqrt N$, $D=K N^{1/4}$, and the bits indicate independent
+deletions with a common probability $0<q\le1/2$. Then $\mu=Mq^v$
+and by \eqref{eq:large},
+\[
+ \Delta\le M\left(vm q^{2v-\ceil{v/2}}+
+                         \floor{v/2}Dq^v\right).
+\]
+Thus the probability that none of the $W_n$ is fully deleted
+is at most
+\begin{equation}\label{eq:finite}
+ \exp\big(-c\min\{\sqrt N\,q^{\ceil{v/2}},\,N^{3/4}q^v\}\big),
+\end{equation}
+where $c>0$ depends only on $C,K,\eta,v$.
+This also holds for $v=1$, when the first term suffices.
+
+\section{Conditioning on a band}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Fix a positive integer $m_0$. Consider the finite event that a
+set $A'\subseteq[0,2N]$ satisfies
+\begin{equation}\label{eq:localevent}
+ R_{A'}(n)\le h\quad(m_0\le n\le4N),\qquad
+ R_{A'}(n)\ge f\quad(n\in T\cap[m_0,2N]).
+\end{equation}
+We first prove a uniform estimate for the following experiment.
+Start from \emph{any} set $S\subseteq[0,2N]$. Choose an active subset of
+$[2^{-b}N,2N]$ omitting at most $\epsilon\sqrt N$ of the sites
+in that interval. Delete each active site of $S$ independently at
+rate $q\in(0,1/2]$. Leave all other sites unchanged.
+Write $A'$ for the result. For $s\ge1$ we will show that
+\begin{equation}\label{eq:cond}
+ \Prob\big(\text{\eqref{eq:localevent} holds}\big)
+ \le\exp\big(-c'\min\{\sqrt N\,q^{\ceil{s/2}},N^{3/4}q^s\}\big).
+\end{equation}
+The constants are independent of $S,q,N$ and $m_0$ once $N$
+is sufficiently large. The required starting scale may depend
+on $T,m_0$. In the third line of the table only the condition
+at the current $N$ is needed and the starting scale is uniform
+over all such finite target families.
+
+Put $r=2(\ell+1)$ and $C=\sqrt{5h}$. Any set in $[0,2N]$
+obeying the cap at all sums has at most $C\sqrt N$ members,
+by counting ordered pairs. In $S\cap[m_0,2N]$ take a maximal
+family of pairwise vertex-disjoint witnesses to cap violations,
+using only witnesses of size at most $r$. Every violation admits
+such a witness.
+Indeed $\ell+1$ off-diagonal representations suffice, and if
+there are fewer we can use all of them and any diagonal.
+Each witness has its sum in $[m_0,4N]$. If there are at least
+$\delta\sqrt N$ disjoint witnesses, \eqref{eq:localevent} has
+probability at most $(1-2^{-r})^{\delta\sqrt N}$, since each
+survives with probability at least $2^{-r}$ independently of the
+others. This is sufficient for \eqref{eq:cond}.
+
+Otherwise delete the vertices of these witnesses and the sites
+below $m_0$ from $S$, leaving a set $B$ of global cap $h$.
+The discarded set $U$ has size at most $m_0+r\delta\sqrt N$,
+so $\abs S\le(C+2)\sqrt N$ for small enough $\delta$ and
+large $N$. Apply Lemma~\ref{le:low} to $B$ and keep the
+resulting targets, discarding the following exceptions.
+\begin{enumerate}
+\item Discard targets below $m_0$ and those with a representation in
+$S$ meeting $U$, at most $m_0+\abs U\abs S$ targets. The full
+representation lists of all remaining targets now agree in $S$
+and $B$.
+\item Discard targets with a representation in $B$ meeting any
+inactive vertex. The inactive vertices of $B$ number at most
+\[
+        \sqrt{h(2^{1-b}N+1)}+\epsilon\sqrt N ,
+\]
+using the bound on ordered sums within the initial segment of
+$B$. Each vertex meets at most $C\sqrt N$ targets.
+\item Discard the exceptions of Section 3 with $D=KN^{1/4}$,
+at most $h^2 C^3N/K^2$ targets.
+\end{enumerate}
+Take $\delta$ small, then $b$ large and $\epsilon$ small, and
+finally $K$ large so that each loss is at most $cN/6$ for large
+$N$, with $c$ from Lemma~\ref{le:low}. At least $cN/2$ targets
+remain. If any has fewer than $u$ unordered representations then
+success is impossible, since none has a diagonal. Otherwise some
+$w\in[u,g]$ occurs on at least $cN/(2\ell)$ targets.
+For each one choose
+\[
+                         v=w-u+1\le s
+\]
+of its representations and apply the endpoint selection in
+Section 3. Deleting all the selected endpoints for a target
+leaves at most $u-1$ representations of that target, violating
+the lower bound. Now \eqref{eq:finite} and $q\le1$ give
+\eqref{eq:cond}.
+
+If $s\le0$ then \eqref{eq:localevent} is impossible for all
+sufficiently large $N$. Indeed for any successful $A'$ its
+restriction to $[m_0,2N]$ has the global cap. Apply
+Lemma~\ref{le:low} to this restriction, using just the first
+discard step above with $\abs U\le m_0$. Some required target
+has at most $g<u$ unordered representations and no diagonal.
+This proves the deterministic assertion.
+
+For $s\ge1$, condition now on all original bits below $2^{j-b}$,
+and take $q=\min(q_j,1/2)$. If $q=0$ use the trivial bound one.
+Otherwise declare as active the band sites with $1-p_i\ge q$.
+There are at most $\floor{\epsilon\sqrt N}$ exceptions. First
+draw the unexposed bits independently with probabilities
+$p_i/(1-q)$ on the active sites and $p_i$ elsewhere, then perform
+the deletion experiment. The resulting bits have exactly the
+required conditional law. The bound \eqref{eq:cond} holds after
+averaging over the first draw. Both bounds in
+\eqref{eq:localevent} are imposed on the final set.
+
+If \eqref{eq:event} has positive probability then some fixed
+$m_0$ works with positive probability for both demands. On that
+event every finite test \eqref{eq:localevent} holds for
+$A'=A\cap[0,2N]$. Restriction cannot increase the upper counts
+and preserves all representations through $2N$. Within any one
+residue class of $j$ modulo $b+2$, all preceding finite tests
+are measurable with respect to the next conditioning history.
+Iteration of \eqref{eq:cond} forces summability of
+\[
+           \min\{\sqrt N\,q^{\ceil{s/2}},N^{3/4}q^s\}
+\]
+over each class, hence over all $j$.
+
+For $s=1$ the minimum equals $\sqrt N\,q$. For $s\ge2$,
+$3\ceil{s/2}\le2s$ and $3\floor{s/2}\ge s$.
+Thus both entries are at least one when $q\ge N^{-3/(4s)}$,
+while below that threshold the smaller is $N^{3/4}q^s$.
+The truncation at $1/2$ is eventually inactive. This proves
+\eqref{eq:test}.
+\end{proof}
+
+\section{Sharpness for dense families at cap four}
+
+The exponent $3/4$ on $N$ in \eqref{eq:cond} cannot be increased
+for arbitrary finite families of $\rho N$ odd targets in $[N,2N]$
+at $h=4$ and $f=1$, even with the first term unchanged.
+Here $s=2$ by the last line of the table. The construction also
+illustrates the two large multiplicities in
+Lemma~\ref{le:rectangle}.
+
+For an odd prime $P$, let
+\[
+ X=\{i+2P[i^2]_P:0\le i<P\},\qquad L=4P^2,\qquad
+ N=100P^4,\qquad B=N/2+\{x+Ly:x,y\in X\},
+\]
+where $[z]_P$ is the least nonnegative residue of $z$ modulo $P$.
+The set $X\subset[0,2P^2)$ is Sidon. Indeed equality of two
+sums first gives equality of the low digits and then of the sums
+of squares modulo $P$. The sum and product of the two indices
+are determined modulo $P$, fixing their unordered pair.
+All members of $B$ are in $[N/2,N]$. In a sum there is no carry
+between the coordinates. Each coordinate sum determines an
+unordered pair, so $R_B(n)\le4$.
+
+Take the targets with opposite parities in the first-coordinate
+pair and distinct entries in the second-coordinate pair. There
+are $(P^2-1)\binom P2/4$ such sums, all odd, all in $[N,2N]$
+and each with two unordered representations. In particular
+one can take $\rho=1/2000$. The supporting vertices are four
+corners of a rectangle in $X\times X$, with representations
+along opposite corners. Every uncovered target requires two
+deleted vertices in the same row or column. These pairs number
+$2P\binom P2$ in the entire grid. The union bound gives failure
+probability at most $P^3q^2$. Both cross differences of the two
+representations have multiplicity at least $P$ in $B$.
+
+For any proposed exponent $\beta>3/4$ choose
+$3/8<\theta<\min(1/2,\beta/2)$ and $q=N^{-\theta}$. Success
+then has probability tending to one, whereas the strengthened
+bound would tend to zero. If dyadic $N$ are desired take the
+next power of two above $100P^4$ and use this new $N$ in the
+translation of $B$. The same estimates hold with, for example,
+$\rho=1/4000$. This example concerns arbitrary dense finite
+families. It does not show sharpness for the first two lines
+of Theorem~\ref{th:main} or for the infinite problem.
+
+\subsection*{A converse at the critical scale}
+
+Let $h=4$ or $5$, and suppose a fixed globally capped
+$B\subseteq[0,2N]$ covers a family $T\subseteq[N,2N]$ of odd
+targets. Delete its sites independently at rate $0<q\le1/2$.
+Let $P_*$ be the probability that all targets remain covered.
+Let $F$ consist of both endpoints of every uniquely represented
+target. In a simple graph $G$ on $B$ put the four edges obtained
+by choosing one endpoint from each representation of each
+twice-represented target. Count repeated edges only once. Put
+\[
+   \Phi=\min_{F\subseteq U\subseteq B}
+          \big(q\abs U+q^2\abs{E(G[B\setminus U])}\big).
+\]
+
+\begin{proposition}\label{pr:inverse}
+One has $\exp(-2\Phi)\le P_*\le\exp(-\Phi/24)$.
+Suppose $q=N^{-3/8}$ and $P_*\ge\delta>0$. For every $\eta>0$
+there exist $0<c<K<\infty$ depending only on $\eta,\delta,h$
+such that for all large $N$, all but at most $\eta N$ targets
+have two unordered representations $a+b=c'+d$ and satisfy
+\[
+       cN^{1/4}\le d_B(a-c'),\ d_B(a-d)\le KN^{1/4},
+\]
+with both multiplicities in the stated interval.
+\end{proposition}
+
+\begin{proof}
+The deletion witnesses are the singleton vertices of $F$ and
+the edges of $G$. For the lower bound prevent all deletions
+in $U$ and any double deletion along a remaining edge. Positive
+correlation for decreasing events, by the same conditioning
+argument as above, and $\log(1-x)\ge-2x$ for $0\le x\le1/2$
+give the result.
+
+For the upper bound index the witnesses by $W$. In any order
+increase $x_W$ from zero as far as possible subject to
+\[
+                 \sum_{W\supseteq C}x_W\le q^{\abs C}
+\]
+for each nonempty subset $C$ of a witness. Every witness then
+contains a saturated subset. The sum of the costs $q^{\abs C}$
+of all saturated subsets is at most $3M$, where $M=\sum_W x_W$,
+since a witness has at most three nonempty subsets.
+Taking the saturated singletons as $U$ gives $\Phi\le3M$.
+Independently accept each fully deleted witness with probability
+$x_W/q^{\abs W}$, using a fresh bit per witness. The expected
+number accepted is $M$. For two different intersecting witnesses
+the joint acceptance probability is
+$x_Wx_{W'}/q^{\abs{W\cap W'}}$. For fixed $W$, group the others
+by exact intersection and apply the load bound to each group.
+This gives a sum at most $3x_W$, excluding the diagonal.
+Thus the overlap sum in \eqref{eq:janson} is at most $4M$,
+including the diagonal. Avoidance implies no acceptance, giving
+$P_*\le\e^{-M/8}\le\e^{-\Phi/24}$ for $M>0$. The zero case
+is immediate.
+
+At the stated $q$, an optimizer satisfies
+$\abs U\ll_\delta N^{3/8}$ and
+$\abs{E(G[B\setminus U])}\ll_\delta N^{3/4}$.
+Discard targets with a representation meeting $U$. There are
+$O_{\delta,h}(N^{7/8})$ of them since $\abs B\ll_h\sqrt N$.
+All remaining targets have two representations. Each remaining
+edge $x,y$ is used by at most $d_B(x-y)$ targets.
+Those using any edge of multiplicity below $cN^{1/4}$ therefore
+number $O_\delta(cN)$. Choose $c$ sufficiently small.
+For targets left with a multiplicity above $KN^{1/4}$, apply
+Lemma~\ref{le:rectangle} with thresholds $KN^{1/4}$ and
+$(c/2)N^{1/4}$, allowing either order. There are
+$O_h(N/(cK))$ such targets. Taking $K$ sufficiently large
+proves the assertion.
+\end{proof}
+
+\paragraph{Scope and credit.}
+Javi Lopez coordinated the work. Astra (OpenAI Codex) developed
+the arguments, drafted the manuscript and carried out internal
+checks. There has been no formal verification or independent
+human review.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{kon} I. Konstantoulas,
+\href{https://www.impan.pl/shop/publication/transaction/download/product/82814}{\emph{Lower bounds for a conjecture of Erd\H{o}s and Tur\'an}},
+Acta Arith. \textbf{159} (2013), 301--313.
+\bibitem{lz} H. Li and Z. Zhang,
+\emph{An improvement of Konstantoulas' density constant},
+\href{https://doi.org/10.4064/aa260528-23-7}{Acta Arith.},
+\href{https://arxiv.org/abs/2605.30922}{arXiv:2605.30922}.
+\bibitem{lopez} J. Lopez,
+\href{https://github.com/Javilop/erdos-28-random-bases/blob/f6728417f5cccb310b9cf7626eb4f180315910cf/dependence/paper.pdf}{\emph{Sharp logarithmic oscillations for dependent random additive bases}},
+2026.
+\bibitem{janson} O. Riordan and L. Warnke,
+\emph{The Janson inequalities for general up-sets},
+\href{https://arxiv.org/abs/1203.1024}{arXiv:1203.1024}.
+\bibitem{sandor} C. S\'andor,
+\href{https://math.bme.hu/~csandor/Publications/ErdosTuran.pdf}{\emph{A note on a conjecture of Erd\H{o}s--Tur\'an}},
+Theorem~1.
+\end{thebibliography}
+\end{document}
