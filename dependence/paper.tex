@@ -44,7 +44,7 @@ allows independent blocks of unrestricted size with at most one selected
 integer per block. The floor zero gives the sharp peak $2\e$.
 A finer series test also survives in both models. Sharpness can be
 realized by sampling one uniform point in each of a sequence of growing intervals.
-The error in each prefix count is deterministically less than one. The deterministic
+The absolute error in every prefix count is strictly less than one, yet almost surely the signed error has every point of $[-1,1]$ as a subsequential limit. The deterministic
 Erd\H{o}s--Tur\'an question remains open.
 \end{abstract}
 
@@ -258,7 +258,18 @@ For two targets use
  S_{nm}=\sum_{\substack{e\in E_n,\ f\in E_m\\e\sim_H f}}
           \big(q(\{e,f\})+q_e q_f\big).
 \end{equation}
-The graph $H$ is a dependency graph of the $U_e$. Expanding
+Here the dependency hypothesis concerns whole vectors. Groups of
+matching edges with no adjacencies across groups in $H$ have disjoint
+sets of endpoints with no site edges between the sets. Thus the site
+vector of any one group is independent of the vector on the union of
+the remaining groups. Repeating gives mutual independence, preserved
+on taking the products $U_e$. For instance, for an independent set $I$
+outside the closed neighbourhood of $T$ in $H$ we have
+$q(T\cup I)=q(T)\prod_{e\in I}q_e$, even when the variables in $T$
+are dependent. Pairwise independence would not suffice, as two fair
+independent bits and their sum modulo two illustrate.
+
+Expanding
 $\E\prod_e(1+(z_e-1)U_e)$ with $z_e$ equal to the variable for its target,
 and factoring over the connected components of the chosen edges, gives
 the partition function of connected nonempty vertex sets $C$ of $H$.
@@ -417,14 +428,23 @@ Put $x=\e^t$ and
 $\phi(\theta)=\e^{-\mathrm i s\theta}M_n(x\e^{\mathrm i\theta})/M_n(x)$.
 Fourier inversion integrates $\phi(\theta)\sum_{j=0}^{h-1}
 \e^{-\mathrm i j\theta}$ against $d\theta/(2\pi)$ on the circle.
-Choose $j_0$ with $\lambda_{n j_0}\gg\mu$. By~\eqref{compound},
+Choose $j_0=j_0(n)$ maximizing $\lambda_{nj}$, breaking ties by the
+smallest index. Since $Q_n=O(1)$, \eqref{curv} gives
+\[
+  \frac{J(J+1)}2\lambda_{n j_0}\ge\sum_{j=1}^J j\lambda_{nj}
+     =\mu+O(1).
+\]
+In particular $\lambda_{n j_0}\ge\mu/[J(J+1)]$ eventually. It suffices
+to work on each of the finitely many infinite subsequences of constant
+$j_0$, since the estimates then hold on their union. By~\eqref{compound},
 \[
     |\phi(\theta)|\ll\exp(-c\mu(1-\cos(j_0\theta))).
 \]
-There are only finitely many possible $j_0$. Outside fixed small arcs
-of the $j_0$-th roots of unity the integral is exponentially small.
-At each nontrivial root the geometric sum vanishes since $j_0\mid h$,
-so the entire arc contributes $O(1/\mu)$ by the Gaussian bound.
+Outside fixed small arcs of the $j_0$-th roots of unity the integral
+is exponentially small. At each nontrivial root the geometric sum
+vanishes since $j_0\mid h$. At angular distance $u$ from that root
+the integrand is $O(|u|\e^{-c'\mu u^2})$, giving $O(1/\mu)$ over
+the entire arc.
 At zero, setting $V=K''(t)$, Taylor expansion gives
 $\log\phi(\theta)=-V\theta^2/2+O(\mu|\theta|^3)$.
 The error bound holds on a fixed arc by analyticity and the disc
@@ -632,9 +652,36 @@ weight of $[i,2i]$ tends to infinity, and all weights on this dyadic
 range are comparable to $\sqrt{\log i/i}$. More precisely
 $0\le F(d_j)-j<w_{d_j}$, so the mass of $C_j$ is
 $1+O(\sqrt{\log i/i})$. In either example $p_i\asymp w_i$.
-If $d_{j-1}\le N<d_j$ in the interval construction, then $j-1\le F(N)<j$ and the point count
-is $j-1$ or $j$. When $F(N)=j-1$ it must equal $j-1$.
-This proves the asserted strict discrepancy bound.
+
+\paragraph{Sharpness of the prefix bound.}
+For the uniform interval construction put $F(0)=0$ and
+$R(N)=|A\cap[1,N]|-F(N)$. For $d_{j-1}\le N<d_j$ the number of
+selected points is $j-1$ or $j$ and $j-1\le F(N)<j$. The weights
+are positive, so $F(N)=j-1$ forces $N=d_{j-1}$, when the count is
+$j-1$. Thus $|R(N)|<1$ for every sample and every $N$.
+
+In fact almost surely the set of subsequential limits of $R(N)$ is
+the entire interval $[-1,1]$. Write $\ell_j=d_j-d_{j-1}$ and
+$\delta_j=F(d_j)-j$. We have $\delta_j\to0$, and
+$m\sim F(d_m)\asymp\sqrt{d_m\log d_m}$ by summing the weights.
+Cauchy--Schwarz gives
+\[
+  \sum_{j=1}^m \ell_j^{-1}\ \ge\ m^2/d_m \longrightarrow\infty .
+\]
+Each block chooses its first point with probability $1/\ell_j$,
+independently across blocks. By Borel--Cantelli this happens infinitely
+often almost surely. The same holds for last-point choices, on a
+common event of probability one.
+
+On a first-point block the error decreases from
+$R(d_{j-1}+1)=1-\delta_{j-1}-w_{d_{j-1}+1}$ to $R(d_j)=-\delta_j$.
+On a last-point block, up to the site before the last, it decreases
+from $-\delta_{j-1}$ to $R(d_j-1)=-1+w_{d_j}-\delta_j$. On either
+stretch the largest downward step is at most the largest site weight
+in that block, hence tends to zero. The two families of stretches
+therefore approximate every value in $[0,1]$ and $[-1,0]$ respectively.
+
+\paragraph{The means.}
 
 Both examples belong to $\cP$. Define
 \[
@@ -744,6 +791,11 @@ and monotonicity. The constructions then have equality
 in~\eqref{second} and peak $\e$ in the normalization of
 Theorem~\ref{osc}. Its implication forces the lower limit to be zero.
 This completes the proof of both theorems.
+
+\paragraph{Acknowledgement.}
+The \href{https://erdosproblemaday.com/submission/tuwcxb}{review by
+Erd\H{o}s Problem a Day} drew attention to near equality in the
+prefix bound. This motivated the sharpness argument in Section~\ref{sharp}.
 
 \begin{thebibliography}{9}
 \bibitem{As}

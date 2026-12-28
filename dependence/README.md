@@ -27,6 +27,8 @@ Normalize by $2\log n$. For each $a\ge 0$, let $I(x;L)=L-x+x\log(x/L)$ with $I(0
 
 ## Three details of the proof
 
+The [revised article](paper.pdf) now incorporates these details in Sections 2, 3 and 6. The prefix argument gives the almost sure interval of subsequential limits for the uniform interval construction.
+
 **Independence in Section 2.** Class $\mathcal G$ assumes independence of the *vectors* on any two disjoint finite site sets with no edge between them. In the graph $H$ on matching edges, two vertices are adjacent when their endpoints overlap or are linked by a site edge. Hence disjoint groups with no edges between them use disjoint endpoint sets with no site edges across groups. The site vector for one group is therefore independent of the vector on the union of all remaining groups. Repeating this argument gives mutual independence of the groups, also after taking the products $U_e$. This proves factorization over components of any induced subgraph. For the greedy independent set $I$ outside the closed neighborhood of $T$, it gives $q(T\cup I)=q(T)\prod_{e\in I}q_e$ even if the variables in $T$ are dependent.
 
 Pairwise independence alone would be insufficient. Two independent fair bits and their sum modulo two are pairwise independent, yet all three cannot equal one.
