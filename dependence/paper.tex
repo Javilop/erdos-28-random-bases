@@ -1,0 +1,775 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=15pt,headsep=6mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{183455}
+\definecolor{teal}{HTML}{006660}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdfauthor={Javi Lopez},pdftitle={Sharp logarithmic oscillations for dependent random additive bases}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Dependent random additive bases}
+\fancyhead[R]{\small\color{navy}28 December 2026}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\e}{\mathrm e}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cP}{\mathcal P}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}Sharp logarithmic oscillations for\\[2pt]
+dependent random additive bases\par}
+\medskip
+{\small Javi Lopez \quad 28 December 2026\\
+Mathematical development and drafting by Astra (OpenAI Codex)}
+\end{center}
+\begin{abstract}
+We determine the least possible logarithmic peak given a logarithmic
+floor for the ordered representation counts of random additive bases
+of order two. The result holds under two different forms of dependence.
+One allows an arbitrary dependency graph of bounded degree. The other
+allows independent blocks of unrestricted size with at most one selected
+integer per block. The floor zero gives the sharp peak $2\e$.
+A finer series test also survives in both models. Sharpness can be
+realized by sampling one uniform point in each of a sequence of growing intervals.
+The error in each prefix count is deterministically less than one. The deterministic
+Erd\H{o}s--Tur\'an question remains open.
+\end{abstract}
+
+\section{Statements}
+
+For a random subset $A$ of the nonnegative integers let $X_i=\ind_{\{i\in A\}}$,
+$p_i=\E X_i$ and $B(x)=\sum_{0\le i\le x}p_i$. Write
+\[
+  Y_n=\sum_{0\le i<n-i}X_iX_{n-i},\qquad
+  r(n)=\sum_{i=0}^n X_iX_{n-i}=2Y_n+D_n,
+\]
+where $D_n=X_{n/2}$ for even $n$ and $D_n=0$ otherwise.
+The event $\cB$ is eventual coverage, meaning $r(n)>0$ for all
+sufficiently large $n$. All logarithms are natural. We consider two classes.
+\begin{itemize}
+\item[$\cG$] The site variables have a fixed dependency graph of maximum
+degree $\Delta<\infty$. The families on any two disjoint finite vertex
+sets with no edge between them are independent. In particular this
+allows arbitrary joint laws on independent bounded-size blocks and
+finite-range dependence with overlapping neighborhoods.
+\item[$\cP$] The sites are partitioned into arbitrary deterministic blocks.
+Independently in each block $C$ choose site $i\in C$ with probability
+$p_i$, or no site with probability $1-\sum_{i\in C}p_i$. The blocks
+need not be intervals or even finite.
+\end{itemize}
+We always assume $p_i\to0$. Null sets may depend on the law.
+For $x\ge0$ and $u>0$ put
+\[
+ I(x;u)=u-x+x\log(x/u),\qquad I(0;u)=u.
+\]
+Given $a\ge0$, let $L(a)>a$ solve $I(a;L(a))=1$, and let $b(a)>L(a)$
+solve $I(b(a);L(a))=1$. Both functions are continuous and strictly
+increasing, by monotonicity on either side of the minimum of $I$.
+In particular $L(0)=1$ and $b(0)=\e$.
+
+\begin{theorem}\label{osc}
+For every law in either class, almost surely on $\cB$, simultaneously
+for all $a\ge0$,
+\[
+ \liminf_{n\to\infty}\frac{r(n)}{2\log n}\ge a
+ \quad\Longrightarrow\quad
+ \limsup_{n\to\infty}\frac{r(n)}{2\log n}\ge b(a).
+\]
+For every $a$ there are examples in each class with almost sure coverage
+and equality in both limits.
+\end{theorem}
+
+In particular a finite positive limit of $r(n)/\log n$ has probability
+zero in either class. The corresponding deterministic situation is
+different. Astronage~\cite{As} reports a sublogarithmic construction and
+Fang~\cite{Fa} reports constructions with prescribed positive logarithmic
+limits. For the earlier Lean construction of limit $1/4$, see the \href{https://erdosproblemaday.com/day/66-representation-counts-log-n-limit-lean-proof-rebuilt}{replay of the Epoch AI release for Problem 66}.
+
+For example, if the permitted ordered peak is $2\e+\varepsilon$,
+the largest possible ordered floor in these models is
+\[
+  2b^{-1}(\e+\varepsilon/2)
+  \sim\frac{\varepsilon}{(\e-1)\log(1/\varepsilon)}
+       \qquad(\varepsilon\downarrow0).
+\]
+Indeed $L(a)-1=a(1+\log(L(a)/a))\sim a\log(1/a)$, while implicit
+differentiation at $I(\e;1)=1$ gives
+$b(a)-\e\sim(\e-1)(L(a)-1)$. Here floor and peak mean the lower
+and upper limits after division by $\log n$.
+
+\begin{theorem}\label{criterion}
+Let $(k_n)_{n\ge1}$ be any fixed nondecreasing sequence of positive
+integers. In each of the following classes the event
+$1\le r(n)<2k_n$ for all sufficiently large $n$ has positive probability
+for some law if and only if
+\begin{equation}\label{series}
+    \sum_{n\ge1} v(k_n)<\infty,\qquad
+    H(k)=(k!)^{1/k},\qquad v(k)=\exp(-H(k)).
+\end{equation}
+The classes are $\cG$ with $p_i=O((\log i)^{-1/2})$ and
+$\cP$ with $p_i=O((\log i)^{-1})$. In either case convergence
+allows probability one, with $p_i=O(\sqrt{\log i/i})$.
+Consequently, under the respective decay assumptions, almost surely
+on $\cB$,
+\begin{equation}\label{second}
+   \limsup_{n\to\infty}\frac{r(n)-2\e\log n}{\log\log n}\ge2\e-1 .
+\end{equation}
+The equality cases for $a=0$ can simultaneously attain equality
+in~\eqref{second}.
+\end{theorem}
+
+The examples for $\cG$ can use mutually exclusive choices in pairs.
+Those for $\cP$ choose exactly one point uniformly in each of a sequence of
+consecutive intervals of length $\asymp\sqrt{i/\log i}$ at position $i$.
+For a reference weight $w_i$ specified in Section~\ref{sharp}, every
+sample then satisfies
+\[
+ \left||A\cap[1,N]|-\sum_{i=1}^N w_i\right|<1
+ \qquad(N\ge1).
+\]
+This law is singular with respect to the independent Bernoulli law
+with the same marginals. Under the latter, the probabilities of an empty
+interval tend to $\e^{-1}$ and these events are independent.
+
+\paragraph{Relation to earlier work.}
+Dubickas~\cite[Theorem 1]{Du} constructed a basis with ordered counts
+between $0.1\varepsilon^2\log n$ and
+$(2\e+\varepsilon)\log n+O_\varepsilon(1)$.
+The independent case of Theorem~\ref{osc} at $a=0$ and the independent
+series criterion are from Lopez~\cite{Lo}. In the independent case under
+power decay, the rare-level law in~\cite[Proposition 4]{Lo} also supplies
+positive levels for the comparison of the two limits. We retain the balancing
+point $H(k)$, the weighted second moment over dyadic blocks and the
+construction of the reference weight from that work. In particular, the matching upper constructions at a positive floor
+use the usual exponential tail optimization. Our converse concerns all
+laws in the specified classes. The positive-floor
+curve, the two forms of dependence and the one-point-per-interval
+construction are the focus here. In $\cG$ simultaneous representations
+can come in groups, even with exact periodic restrictions. In $\cP$ the
+number of sites affected by one choice can be unbounded. We give
+the probabilistic estimates in full.
+
+\section{A finite expansion}\label{finite}
+
+We record an elementary version of the deletion argument for abstract
+polymer models, related to the criteria discussed in~\cite{FP}.
+The objects, called polymers, have complex weights $a_\gamma$, sizes
+$h_\gamma\ge1$ and a symmetric reflexive incompatibility relation
+$\gamma\sim\eta$. The partition function $Z(F)$ sums the products
+of weights over all pairwise compatible subfamilies of a finite family
+$F$, including the empty product. Put
+$u_\gamma=|a_\gamma|\e^{h_\gamma}$.
+
+\begin{lemma}\label{delete}
+Suppose $u_\gamma\le 1/4$ and
+$\sum_{\eta\sim\gamma}u_\eta\le h_\gamma/2$ for all $\gamma$.
+Then every $Z(F)$ is nonzero and for $J\subseteq F$,
+\begin{equation}\label{del}
+ \left|\log\frac{Z(F)}{Z(F\setminus J)}\right|
+                 \le 2\sum_{\gamma\in J}u_\gamma .
+\end{equation}
+Logs are continued from zero activities. Also
+\begin{align}
+  \left|\frac{\partial\log Z(F)}{\partial a_\gamma}\right|
+       &\le \e^{h_\gamma}\qquad(\gamma\in F),\label{der}\\
+  \left|\log Z(F)-\sum_{\gamma\in F}a_\gamma\right|
+       &\le 2\sum_{\gamma\in F}u_\gamma\sum_{\eta\sim\gamma}u_\eta .
+       \label{linear}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Write $\Gamma(\gamma)$ for the incompatible polymers, including $\gamma$.
+On adjoining $\gamma$ to $F'$ the ratio is
+$1+a_\gamma Z(F'\setminus\Gamma(\gamma))/Z(F')$.
+Inductively by~\eqref{del} on smaller families the added term has
+modulus at most $u_\gamma$, and its contribution to the logarithm is
+at most $2u_\gamma$ in modulus. Successive deletions give~\eqref{del}.
+The derivative is $Z(F\setminus\Gamma(\gamma))/Z(F)$, proving~\eqref{der}.
+Its difference from one is at most
+$2\e^{h_\gamma}\sum_{\eta\sim\gamma}u_\eta$. Integrate along the
+segment from zero activities to obtain~\eqref{linear}. The same argument
+applies throughout any polydisc satisfying the bounds.
+\end{proof}
+
+All generating functions below are considered on arbitrary fixed discs
+$|z|,|w|\le R$ with $R>1$. Constants may depend on $R$ and on $\Delta$
+in class $\cG$. Let $M_n(z)=\E z^{Y_n}$ and $\mu_n=\E Y_n$.
+For each target let $E_n$ be its matching of unordered distinct pairs,
+and $q_e=\E X_iX_j$ for $e=\{i,j\}$. In class $\cP$ omit pairs in a
+single block, which have probability zero. Put
+\begin{equation}\label{Q}
+ Q_n=\begin{cases}
+  \sum_{e\in E_n}q_e^2&(\cG),\\
+  \sum_C L_{Cn}^2,\quad L_{Cn}=\sum_{e\in E_n:\,e\cap C\ne\varnothing}q_e
+       &(\cP).
+ \end{cases}
+\end{equation}
+In either class $Q_n=o(\mu_n)$, understood as a bound by
+$\epsilon_n\mu_n$ with $\epsilon_n\to0$. Indeed
+$\max q_e\le\sup_{j\ge n/2}p_j=o(1)$, and
+$\sum_C L_{Cn}=2\mu_n$ in $\cP$. There $\max_C L_{Cn}=o(1)$, since
+\[
+ L_{Cn}\le\sum_{\substack{i\in C\\i\le n}}p_i p_{n-i}
+ \le\sup_{j\ge K}p_j+K\sup_{i\ge n-K}p_i
+\]
+for each fixed $K$.
+
+\begin{proposition}\label{gf}
+For sufficiently large $n$ there exist $\lambda_{nj}\ge0$,
+$1\le j\le J$ for a fixed $J$, such that
+\begin{equation}\label{compound}
+ \log M_n(z)=\sum_{j=1}^J\lambda_{nj}(z^j-1)+E_n^*(z),
+ \qquad \sup_{|z|\le R}|E_n^*(z)|\ll Q_n.
+\end{equation}
+In class $\cP$ take $J=1$, $\lambda_{n1}=\mu_n$.
+For distinct large $n,m$ the joint generating function satisfies
+\begin{equation}\label{joint}
+ \E z^{Y_n}w^{Y_m}=M_n(z)M_m(w)\exp F_{nm}(z,w),
+ \qquad \sup |F_{nm}|\ll S_{nm},
+\end{equation}
+where $S_{nm}$ is specified below. These logs are analytic, real on
+the nonnegative real axes and normalized to vanish at unit arguments.
+\end{proposition}
+
+\subsection{Bounded dependency graphs}
+
+Make a graph $H$ on the edges of one matching, or on the union of two
+matchings for~\eqref{joint}. Two distinct edges are adjacent if their
+endpoints intersect or are linked by the site dependency graph.
+The degree is bounded by $D=4(\Delta+1)$, since each site belongs to
+at most two matching edges. Write $U_e=X_i X_j$ and
+$q(C)=\Prob(U_e=1\text{ for every }e\in C)$.
+For two targets use
+\begin{equation}\label{SG}
+ S_{nm}=\sum_{\substack{e\in E_n,\ f\in E_m\\e\sim_H f}}
+          \big(q(\{e,f\})+q_e q_f\big).
+\end{equation}
+The graph $H$ is a dependency graph of the $U_e$. Expanding
+$\E\prod_e(1+(z_e-1)U_e)$ with $z_e$ equal to the variable for its target,
+and factoring over the connected components of the chosen edges, gives
+the partition function of connected nonempty vertex sets $C$ of $H$.
+Their weights are $q(C)\prod_{e\in C}(z_e-1)$, their sizes $|C|$, and
+they are incompatible if they intersect or are adjacent in $H$.
+
+For each fixed $K>1$ we will use the bound
+\begin{equation}\label{charge}
+ \sum_{C\supseteq T\ \mathrm{connected}} K^{|C|}q(C)
+        \ll_{D,K} q(T)\qquad(1\le |T|\le 2).
+\end{equation}
+Indeed, for $|C|=l$ there are at most $(D+1)^{2l}$ choices through a
+specified vertex, by walking around a spanning tree. Outside the closed
+neighborhoods of $T$, greedy selection gives an independent subset of
+size at least $\max(0,l/(D+1)-|T|)$. Its variables are independent of
+one another and of those in $T$. Thus $q(C)$ is at most $q(T)$ times
+$d^{\max(0,l/(D+1)-|T|)}$ where $d=\max q_e=o(1)$.
+A geometric series proves~\eqref{charge}. The same proof works if
+the two matchings use independent copies of the site process while
+we retain the same graph $H$.
+
+In particular $\sum_{C\ni e}u_C\ll q_e$.
+Thus $\sum_{C'\sim C}u_{C'}\ll |C|d$ and Lemma~\ref{delete} applies.
+For one target, the error in~\eqref{linear} is
+$O(\sum_e q_e\sum_{f\in N_H[e]}q_f)=O(Q_n)$ by bounded degree.
+The linear sum of polymer weights equals the expected sum of
+$(z-1)^{|C|}$ over all nonempty connected subsets of the active vertices
+$\{e:U_e=1\}$. In an active connected component which is a clique of
+size $j$, the contribution is $z^j-1$. Take $\lambda_{nj}$ to be
+the expected number of these components, with $J=D+1$.
+Every other active component $C$ contributes in modulus at most
+$(R+2)^{|C|}$. It contains two vertices $e,f$ at distance two in $H$,
+as seen by taking the first three vertices of a shortest path between
+nonadjacent vertices within the component. Their simultaneous activation
+has probability $q_e q_f$. By~\eqref{charge} the expected total error is
+\[
+  \ll\sum_{\operatorname{dist}_H(e,f)=2}q_e q_f\ll Q_n.
+\]
+This proves~\eqref{compound}. Grouping clique contributions accounts
+for events such as two perfectly correlated representations.
+
+For two targets interpolate linearly between the polymer weights for
+independent copies and the actual weights. The sum of both absolute
+majorants satisfies Lemma~\ref{delete}. Only connected sets meeting both
+matchings change, and each contains a crossing edge of $H$.
+Integrating~\eqref{der} and charging each such set by~\eqref{charge}
+to a crossing pair gives~\eqref{joint} with~\eqref{SG}.
+
+\subsection{Independent blocks with at most one point}
+
+Here $q_{\{i,j\}}=p_i p_j$ on $E_n$. Use
+\begin{equation}\label{SP}
+ S_{nm}=\sum_C L_{Cn}L_{Cm}+
+        \sum_{\substack{\{i,n-i\}\in E_n\\\{i,m-i\}\in E_m}}
+                    p_i p_{n-i}p_{m-i}.
+\end{equation}
+For a single target a simultaneous collection of occupied edges must use
+distinct blocks for all its sites. Thus the polymers are single edges,
+incompatible upon sharing a block, with weights $(z-1)q_e$ and size two.
+The total $u$-weight meeting a block is $O(L_{Cn})$.
+Equations~\eqref{linear} and~\eqref{Q} give~\eqref{compound}.
+
+For two targets the simple graph on sites formed by $E_n\cup E_m$
+has maximum degree two and has no cycle. Every cycle would alternate
+between targets, and two consecutive reflections translate the site
+by $m-n$ or $n-m$, precluding a return. Expand the two generating
+functions jointly. A chosen collection of edges has nonzero weight
+only if distinct sites lie in distinct blocks. Decompose the collection
+into paths of positive length. Each polymer is such a path $P$ using
+distinct blocks, of size the number of its sites. Its activity is
+\[
+      \prod_{i\in V(P)}p_i\ \prod_{e\in P}(z_e-1).
+\]
+Two paths are incompatible when they share a block. This gives
+the exact expansion, including paths of length one.
+
+Let $d=\sup_{i\ge\min(n,m)/2}p_i=o(1)$.
+For a path of length $l$ through a block $C$, mark an incident first
+edge at that block. For each such marked edge there are at most $2l$
+ways to extend to length $l$, since the ambient graph is a union of
+paths. Among the remaining $l-1$ sites at least
+$\max(0,\lfloor(l-2)/2\rfloor)$ have index at least $\min(n,m)/2$,
+by pairing consecutive sites separately on the two sides. Hence
+\[
+   \sum_{P:\,V(P)\cap C\ne\varnothing} u_P
+      \ll (L_{Cn}+L_{Cm})
+          \sum_{l\ge1} l K^l d^{\max(0,\lfloor(l-2)/2\rfloor)}
+      \ll L_{Cn}+L_{Cm}
+\]
+for a fixed $K=K(R)$. Lemma~\ref{delete} applies. A path of length
+$l\ge2$ begins with a two-edge path on $n-i,i,m-i$ in one order
+or the other. The remaining $l-2$ sites supply at least
+$\lfloor(l-2)/2\rfloor$ further large indices. Summing from this initial
+triple shows that the total $u$-weight of paths of length at least two
+is bounded by a constant times the second sum in~\eqref{SP}.
+Deleting them costs at most this order in the logarithm by~\eqref{del}.
+
+There remain single edges. Remove incompatibilities between different
+targets one at a time. Allowing a previously incompatible pair $e,f$
+adds $a_e a_f$ times the partition function with both closed
+incompatibility neighborhoods deleted. By~\eqref{del} the change
+relative to the old partition function is $O(q_e q_f)$, uniformly
+small. The change in its log is of the same order. Summing over
+crossing pairs gives a bound by the first sum in~\eqref{SP}. What remains
+is precisely the product of the two one-target functions. This proves
+Proposition~\ref{gf}.
+
+\section{Rare levels and periodicity}\label{rare}
+
+For any sequence of large targets with $\mu=\mu_n\to\infty$ put
+$K(t)=\log M_n(\e^t)$. Uniformly for bounded real $t$ one has
+\begin{align}
+  \sum_j j\lambda_{nj}&=\mu+O(Q_n),\qquad
+  K''(t)\asymp\mu,\qquad K'''(t)=O(\mu),\label{curv}\\
+  K(t)&\ge\mu(\e^t-1)-O(Q_n).\label{lowerK}
+\end{align}
+Indeed Cauchy estimates on a slightly larger disc allow differentiation
+of~\eqref{compound}, $K'(0)=\mu$, and $x^j-1\ge j(x-1)$ for $x\ge0$.
+The bound $\Var Y_n\ll\mu_n$ holds also for bounded means.
+At zero,
+\begin{equation}\label{miss}
+     \Prob(Y_n=0)\ge\exp(-\mu_n-O(Q_n)).
+\end{equation}
+
+For $s/\mu$ in a fixed compact subinterval of $(0,\infty)$ there is
+a bounded real $t$ with $K'(t)=s$. Indeed $K'(t)$ is strictly increasing
+on any such bounded range by~\eqref{curv}, and fixed sufficiently large
+positive and negative endpoints bracket $s$ by~\eqref{compound}.
+In the tilted law
+$\Prob_t(Y_n=j)=\e^{tj-K(t)}\Prob(Y_n=j)$ the mean is $s$ and the
+variance is $K''(t)$. Also
+\begin{equation}\label{rate}
+       K(t)-ts\ge-I(s;\mu)-O(Q_n),
+\end{equation}
+by minimizing $\mu(\e^t-1)-ts$. For
+$\mu\asymp\log n$ and $w=(\log n)^{2/3}$, Chebyshev in this law gives
+\begin{equation}\label{wide}
+ \Prob(|Y_n-s|\le w)\ge\exp(-I(s;\mu)-o(\log n)).
+\end{equation}
+For $s=\mu=O(\log n)$, the same window has probability $1-o(1)$
+without a lower bound on $\mu$, by the variance bound.
+
+The exact series test needs a shorter interval. Put
+$h=\operatorname{lcm}(1,\ldots,J)$.
+\begin{lemma}\label{short}
+With $s/\mu$ as above, $s$ an integer, $\mu\to\infty$ and $Q_n=O(1)$,
+\[
+   \Prob_t(s\le Y_n<s+h)
+        =\frac{h+o(1)}{\sqrt{2\pi K''(t)}} .
+\]
+In particular the original probability is
+$\gg\mu^{-1/2}\exp(-I(s;\mu))$.
+\end{lemma}
+\begin{proof}
+Put $x=\e^t$ and
+$\phi(\theta)=\e^{-\mathrm i s\theta}M_n(x\e^{\mathrm i\theta})/M_n(x)$.
+Fourier inversion integrates $\phi(\theta)\sum_{j=0}^{h-1}
+\e^{-\mathrm i j\theta}$ against $d\theta/(2\pi)$ on the circle.
+Choose $j_0$ with $\lambda_{n j_0}\gg\mu$. By~\eqref{compound},
+\[
+    |\phi(\theta)|\ll\exp(-c\mu(1-\cos(j_0\theta))).
+\]
+There are only finitely many possible $j_0$. Outside fixed small arcs
+of the $j_0$-th roots of unity the integral is exponentially small.
+At each nontrivial root the geometric sum vanishes since $j_0\mid h$,
+so the entire arc contributes $O(1/\mu)$ by the Gaussian bound.
+At zero, setting $V=K''(t)$, Taylor expansion gives
+$\log\phi(\theta)=-V\theta^2/2+O(\mu|\theta|^3)$.
+The error bound holds on a fixed arc by analyticity and the disc
+estimate. After rescaling by $\sqrt V$, Gaussian domination yields
+the claimed integral. Undo the tilt by~\eqref{rate}, using $h=O(1)$.
+\end{proof}
+
+From here on, for the short windows we additionally assume
+$\mu_n=O(\log n)$. The wide windows already have this hypothesis.
+For each event $F_n$ of the above types take radius $x_n=\e^t$ for
+its tilt, $x_n=1$ for an ordinary centered window, or $x_n=0$ for an
+omission. Write $T_n$ for its set of nonnegative integer levels and
+$P_n=\Prob(F_n)$. For the stated ranges,
+\begin{equation}\label{coefficient}
+ \rho_n=\frac{M_n(x_n)}{P_n}\sum_{l\in T_n}x_n^{-l}=n^{o(1)},
+ \qquad 0^0=1.
+\end{equation}
+For an omission this ratio is one. For a wide window undoing the tilt
+costs at most $\exp(2|t|w)$ times its length divided by its tilted
+probability. For the short window the ratio is $O(\sqrt{\mu_n})$
+when $\mu_n=O(\log n)$. From~\eqref{joint} and Cauchy's coefficient
+formula on the two circles, evaluating at zero for any zero radius,
+\begin{equation}\label{cov}
+  \frac{|\Cov(\ind_{F_n},\ind_{F_m})|}{P_n P_m}
+       \ll \rho_n\rho_m S_{nm}\exp(C S_{nm}).
+\end{equation}
+Indeed, on each circle the modulus of the ordinary generating function
+is at most its value at the positive radius.
+
+\section{Averaging and exceptional pairs}\label{average}
+
+First, $\Var\sum_{i\le x}X_i\ll B(x)$ in both classes.
+In $\cG$ only adjacent sites can contribute covariance, and each
+covariance is bounded above by either marginal. In $\cP$ different
+sites have nonpositive covariance. If along a deterministic sequence
+$B(x)/\sqrt{x\log x}$ is unbounded, take a subsequence with the ratio
+tending to infinity and $B(x_j)\ge j^2$. Chebyshev and Borel--Cantelli
+give at least $B(x_j)/2$ points eventually, almost surely. Therefore
+$\sum_{n\le2x_j}r(n)\ge B(x_j)^2/4$ and the logarithmic limsup is infinite.
+
+Consider any family of dyadic blocks $[N,2N)$ with
+\begin{equation}\label{mass}
+             B(2N)=O(\sqrt{N\log N}).
+\end{equation}
+Retain odd targets with $\mu_n\le C_0\log N$. For $C_0$ large their
+number is $\gg N$, since $\sum_{n<2N}\mu_n\ll B(2N)^2+B(2N)$.
+Here the site-graph edges cost only $O(\Delta B(2N))$ in $\cG$.
+For Theorem~\ref{criterion} retain also $Q_n\le C_0$, still leaving
+$\gg N$ targets. In fact, with $B_2(x)=\sum_{i\le x}p_i^2$,
+\[
+ \sum_{n<2N}Q_n\ll
+ \begin{cases}
+ B_2(2N)^2+\Delta B(2N)&(\cG),\\
+ B(2N)B_2(2N)&(\cP).
+ \end{cases}
+\]
+For $\cP$ use Cauchy--Schwarz in each block to get
+$L_{Cn}^2\le\sum_{i\in C,\,i\le n}p_i p_{n-i}^2$.
+Splitting $B_2$ at $N^{1/4}$ shows that the two right sides are
+$O(N)$ under the respective hypotheses. Denote the retained sets by $I_N$.
+
+For dyadic $N\le M$ from this family, diagonal pairs omitted, we have
+\begin{equation}\label{sumS}
+ \sum_{n\in I_N,\ m\in I_M} S_{nm}
+           \ll N\log N\,(1+B(2M)).
+\end{equation}
+In $\cP$, $\sum_{m<2M}L_{Cm}\le B(2M)$ since $\sum_{i\in C}p_i\le1$.
+For the triple sum in~\eqref{SP}, summing first over $m$ costs at
+most $2\mu_n B(2M)$ since $\{i,n-i\}\in E_n$. This proves~\eqref{sumS}.
+Moreover $S_{nm}=o(\log M)$ uniformly. The first sum uses
+$\max_C L_{Cm}=o(1)$. In the second, terms with $m-i<K$ contribute
+at most $K$, and the rest at most $2\mu_n\sup_{j\ge K}p_j$.
+
+In $\cG$ let $V_e$ contain the two endpoints of $e$ and all their
+site-graph neighbors. Every crossing pair $e,f$ in~\eqref{SG} has an
+endpoint of $f$ in $V_e$. If both endpoints lie there, charge the two
+summands to $2q_e$ and call the resulting part of $S_{nm}$ the
+coincidence term $C_{nm}$. We count ordered pairs, including both orientations when $N=M$. The coincidence term need not be symmetric. For fixed $e$ there are only $O_\Delta(1)$
+such $f$ over all $m$, so
+\begin{equation}\label{chargeS}
+                  \sum_{m\ne n} C_{nm}\ll \mu_n.
+\end{equation}
+Otherwise write $f=\{x,y\}$ with $x\in V_e$, $y\notin V_e$.
+Since $X_y$ is independent of the two variables of $e$, the contribution
+is at most $2q_e p_y$. Summing first over $y$ proves~\eqref{sumS}.
+For fixed $n,m$, terms with $y<K$ contribute $O_\Delta(K)$ by bounded
+degree in $H$. The rest contribute $O_\Delta(\mu_n\sup_{j\ge K}p_j)$.
+Consequently $S_{nm}-C_{nm}=o(\log M)$ uniformly.
+
+Fix $\epsilon>0$ small enough in terms of the constant in~\eqref{cov}.
+In $\cG$ declare a pair exceptional if $C_{nm}>\epsilon\log M$.
+There are $O(1)$ exceptional later targets per $n$ \emph{over all}
+$M\ge N$, by~\eqref{chargeS} and $\mu_n\ll\log N$. There are none
+in $\cP$. On the remaining pairs~\eqref{cov},~\eqref{coefficient}
+and~\eqref{sumS} give
+\begin{equation}\label{avg}
+ \sum_{n\in I_N,\,m\in I_M}^{\mathrm{ordinary}}
+ \frac{|\Cov(\ind_{F_n},\ind_{F_m})|}{P_nP_m}
+                \ll NM M^{-1/3}.
+\end{equation}
+Indeed the exponential and radius factors are at most
+$M^{C\epsilon+o(1)}$, while the sum of the $S_{nm}$ is
+$O(N M^{1/2}\log^{3/2}M)$.
+
+Let $0<c_N\le P_n$ throughout $I_N$. On a finite interval of the
+retained blocks starting at $N_0$, put
+\[
+  Z=\sum_N\sum_{n\in I_N}\frac{c_N}{P_n}\ind_{F_n},
+ \qquad W=\sum_N N c_N.
+\]
+Then
+\begin{equation}\label{moment}
+      \E Z\asymp W,\qquad
+      \Var Z\ll W+N_0^{-1/3}W^2.
+\end{equation}
+The diagonal costs $O(W)$. Each exceptional pair costs at most $c_N$
+in the upper bound for the variance since both weights are at most one
+and the earlier weighted indicator has expectation $c_N$. Equation
+\eqref{avg} handles the rest. If $\sum_N N c_N=\infty$, first let the
+last block tend to infinity. Chebyshev bounds the probability of no
+occurrence after $N_0$ by $O(N_0^{-1/3})$. Letting $N_0$ increase
+gives infinitely many occurrences almost surely.
+
+\section{Proof of the obstructions}
+
+\paragraph{The curve.}
+We may assume~\eqref{mass} for all blocks. Fix $a\ge0$ and $b<b(a)$.
+Choose $a<u<L(a)$ sufficiently close to $L(a)$, and
+$y>\max(u,b)$ such that $I(y;u)<1$. If $a>0$, choose $0<x<a$ with
+$I(x;u)<1$. These choices follow from continuity and strict monotonicity
+at the two roots. Write $\ell=\log n$ and $w=\ell^{2/3}$.
+
+If $\mu_n\le u\ell$ and $a=0$, take the omission event~\eqref{miss},
+whose probability is at least $n^{-u-o(1)}$ with $u<1$.
+If $\mu_n\le u\ell$ and $a>0$, take the wide window of radius $w$
+centered at $\min(\mu_n,x\ell)$. Its probability is at least
+$n^{-I(x;u)-o(1)}$ by~\eqref{wide} or the ordinary centered estimate.
+It forces $Y_n\le x\ell+w$.
+If $\mu_n>u\ell$, take the wide window centered at $\max(\mu_n,y\ell)$.
+Its probability is at least $n^{-I(y;u)-o(1)}$ and it forces
+$Y_n\ge y\ell-w$. In using~\eqref{wide} we used the monotonicity
+of $I(s;\mu)$ in $\mu$ on each side of $s$.
+
+For some $\gamma<1$ all these events on retained targets have
+probability at least $N^{-\gamma}$ eventually. Apply~\eqref{moment}.
+Since targets are odd, on the stated basis and lower-limit event the
+low alternatives eventually cannot occur. The high alternatives therefore
+occur infinitely often. Taking countably many rational $a$ including
+zero and rational $b<b(a)$, and using continuity from below, proves
+the implication in Theorem~\ref{osc} simultaneously for all $a$.
+
+\paragraph{Nondecreasing ceilings.}
+Suppose $\sum v(k_n)=\infty$ and the bounds of Theorem~\ref{criterion}
+hold eventually with positive probability. Stirling gives
+\begin{equation}\label{stir}
+ H(k)=k/\e+\log(2\pi k)/(2\e)+O(\log^2(2k)/k),\qquad
+ v(k)\asymp k^{-1/(2\e)}\e^{-k/\e}.
+\end{equation}
+Increase $k_n$ to at least $\lceil\log(n+1)\rceil$.
+If this changes infinitely many terms the new partial sums through
+each such $n$ are at least $n v(\lceil\log(n+1)\rceil)\to\infty$.
+By condensation $\sum_N Nv(k_{4N})=\infty$ over dyadic $N$.
+Discard blocks with $k_{4N}>\lceil4\log(4N+1)\rceil$, at a summable
+cost by~\eqref{stir}. On the remaining blocks $k_n\asymp\log n$ for
+$N\le n<2N$, and~\eqref{mass} holds. Indeed, on the positive-probability
+event,
+\[
+    |A\cap[0,2N]|^2\le\sum_{n\le4N}r(n)
+             \le O_A(1)+2(4N+1)k_{4N}.
+\]
+Failure of~\eqref{mass} here contradicts the almost sure subsequence
+bound at the start of Section~\ref{average}.
+
+For each retained $n$ write $k=k_n$. If $\mu_n\le H(k)$, take an
+omission, of probability $\gg v(k)$ by~\eqref{miss} and $Q_n=O(1)$.
+Otherwise take the short window from Lemma~\ref{short} starting at
+$s=\max(k,\lceil\mu_n\rceil)$. If $\mu_n\le k$ its probability is
+bounded below by a constant times
+$\e^{-\mu_n}\mu_n^k/k!$, by Stirling. This is increasing up to mean
+$k$ and equals $v(k)$ at mean $H(k)$. If $\mu_n>k$ the lower bound is
+$\gg1/\sqrt{\log n}\gg v(k)$. Take $c_N=c v(k_{4N})$ for a sufficiently
+small fixed $c>0$. By~\eqref{moment} infinitely many violations occur
+almost surely. This proves necessity.
+
+\section{Attainment with a prescribed number of points}\label{sharp}
+
+We describe both constructions at once. Let $(h_i)_{i\ge1}$ be
+nondecreasing, with $h_i>0$ for every $i\ge1$ and $h_i\asymp\log i$
+at infinity. Put
+\[
+   w_i=\min\{1/3,\sqrt{2h_i/(\pi i)}\},\qquad
+   F(N)=\sum_{i=1}^N w_i.
+\]
+We omit zero. For the bounded-degree example partition the positive
+integers into consecutive pairs. Independently across pairs choose
+either one of the two sites with its probability $w_i$, or neither.
+For the second example set $d_0=0$ and
+$d_j=\min\{N:F(N)\ge j\}$ for $j\ge1$. In each interval
+$C_j=(d_{j-1},d_j]$, independently choose exactly one point uniformly,
+so $p_i=1/|C_j|$.
+
+These intervals have length $\asymp\sqrt{i/\log i}$ for $i\in C_j$
+large. Indeed their masses lie between $2/3$ and $4/3$, the total
+weight of $[i,2i]$ tends to infinity, and all weights on this dyadic
+range are comparable to $\sqrt{\log i/i}$. More precisely
+$0\le F(d_j)-j<w_{d_j}$, so the mass of $C_j$ is
+$1+O(\sqrt{\log i/i})$. In either example $p_i\asymp w_i$.
+If $d_{j-1}\le N<d_j$ in the interval construction, then $j-1\le F(N)<j$ and the point count
+is $j-1$ or $j$. When $F(N)=j-1$ it must equal $j-1$.
+This proves the asserted strict discrepancy bound.
+
+Both examples belong to $\cP$. Define
+\[
+  w_{ni}=\frac1{\pi\sqrt{i(n-i)}}\quad(1\le i<n),
+  \qquad W_n=\sum_{1\le i<n}w_{ni}.
+\]
+In each example
+\begin{equation}\label{approx}
+   \mu_n=\sum_{1\le i<n}w_{ni}\sqrt{h_i h_{n-i}}+o(1),
+        \qquad Q_n=o(1).
+\end{equation}
+To handle jumps in $h_i$ even within a block we first show that
+\begin{equation}\label{variation}
+       \sum_{i\le n}|p_i-w_i|=O(\log^2 n).
+\end{equation}
+It is immediate for the pairs. For uniform intervals meeting $[X,2X)$
+with $X$ large, all sites lie in $[X/2,4X]$. There are
+$O(\sqrt{X\log X})$ such intervals. On each $C_j$ the sum of absolute
+errors is bounded by the mass error $|1-\sum_{i\in C_j}w_i|$ plus its
+length times the oscillation of $w$ there. The mass errors sum to
+$O(\log X)$. The total variation of $w$ on $[X/2,4X]$ is
+$O(\sqrt{\log X/X})$, since it is a constant times the product of the
+increasing sequence $\sqrt{h_i}$ and the decreasing sequence $i^{-1/2}$.
+The oscillations therefore contribute $O(1)$ after multiplication by the
+largest interval length. Summation over dyadic $X$ proves~\eqref{variation}.
+
+Consequently replacing both marginal factors in the convolution by $w$
+costs $o(1)$. Indeed for $i\le n-\sqrt n$ use~\eqref{variation} and
+$p_{n-i}+w_{n-i}\ll n^{-1/4}\sqrt{\log n}$. For the remaining sites
+use $|p_i-w_i|\ll\sqrt{\log n/n}$ and
+$\sum_{j\le\sqrt n}(p_j+w_j)\ll n^{1/4}\sqrt{\log n}$.
+Only the block straddling
+$n/2$ can contain a forbidden pair summing to $n$, costing
+$O(\sqrt{n/\log n}\,\log n/n)=o(1)$. Capping finitely many weights
+and removing the diagonal cost $o(1)$ as well.
+To bound $Q_n$, the earlier estimate for $L_{Cn}$ with $K=\lfloor
+n^{1/4}\rfloor$ gives $\max_C L_{Cn}=O(n^{-1/8}\sqrt{\log n})$.
+Now use $\mu_n=O(\log n)$ and~\eqref{Q}.
+
+We use the integral estimates from~\cite{Lo}, namely
+\begin{equation}\label{integral}
+ W_n=1+O(n^{-1/2}),\qquad
+ \sum_{1\le i<n}w_{ni}\log\frac{n}{\min(i,n-i)}=O(1).
+\end{equation}
+For the first, the corresponding integral on $(0,n)$ equals one by
+$x=n\sin^2\theta$, and monotone comparison on the two halves costs
+only $O(n^{-1/2})$ at the endpoints. For the second, integrate
+$x^{-1/2}\log(n/x)/\sqrt n$ on the first half and use symmetry.
+
+\paragraph{A strictly positive floor.}
+For $a>0$ take $h_i=L(a)\log(i+1)$. By~\eqref{approx} and~\eqref{integral},
+$\mu_n=L(a)\log n+O(1)$, bounding the geometric mean between the smaller
+and larger weights $h_i,h_{n-i}$. For any fixed $0<x<a$ or $y>b(a)$,
+apply Markov's inequality at radii $x/L(a)<1$ and $y/L(a)>1$
+respectively. By~\eqref{compound} with $J=1$, the probabilities of
+$Y_n\le x\log n$ and $Y_n\ge y\log n$ are respectively
+$O(n^{-I(x;L(a))})$ and $O(n^{-I(y;L(a))})$. Both exponents exceed
+one. Borel--Cantelli gives coverage and the desired one-sided bounds
+on both limits. Theorem~\ref{osc}'s implication and strict increase
+of $b$ force equality in both.
+
+\paragraph{A convergent envelope.}
+Suppose~\eqref{series} holds. Decreasing $k_i$ to at most
+$\lceil4\log(i+1)\rceil$ preserves convergence by~\eqref{stir}.
+Put $h_i=H(k_i)$ for this new sequence. Then $h_i$ is nondecreasing
+and at least $\log i$ eventually, since $i\exp(-h_i)\to0$.
+In particular $h_i\asymp\log i$. From~\eqref{approx},
+\[
+  \sum_{1\le i<n} w_{ni} h_{\min(i,n-i)}-o(1)
+      \le\mu_n\le h_n+o(1).
+\]
+Write $g_i=h_i-\log i$. The left side and~\eqref{integral} give
+\[
+  \mu_n\ge\log n-O(1)+
+            \sum_{1\le i<n}(w_{ni}/W_n) g_{\min(i,n-i)} .
+\]
+Jensen's inequality for the exponential, as in~\cite{Lo}, yields
+\[
+ \e^{-\mu_n}\ll \frac1n\sum_{1\le i\le n/2} w_{ni} i\,\e^{-h_i}.
+\]
+This is summable in $n$ since
+$\sum_{n\ge2i}(i/n) w_{ni}\ll\sqrt i\sum_{n\ge2i} n^{-3/2}\ll1$.
+Equations~\eqref{compound} and~\eqref{approx} now give
+$\sum_n\Prob(Y_n=0)<\infty$.
+
+For the other tail put $k=k_n$, $x=k/\mu_n$. These radii are
+bounded and bounded away from one on the upper side since
+$\log n-O(1)\le\mu_n\le H(k)+o(1)$ and $k/H(k)\to\e$.
+For any $s\ge k$, Cauchy's formula and~\eqref{compound} give
+\[
+ \Prob(Y_n=s)\ll x^{-s}\e^{\mu_n(x-1)}
+ \int_{-\pi}^{\pi}\exp\big(-k(1-\cos\theta)\big)\,d\theta
+ \ll k^{-1/2} x^{-s}\e^{\mu_n(x-1)}.
+\]
+Summing the geometric series gives a constant times the Poisson
+mass at $k$ with mean $\mu_n$. This is $O(v(k))$ by monotonicity up to
+$k$ and the identity at mean $H(k)$, since $k/H(k)$ is bounded.
+Hence almost surely $Y_n\ge1$ and $Y_n<k_n$ eventually. Both
+inequalities imply the required bounds on $r(n)$ for either parity.
+
+Finally, by~\eqref{stir}, the choice
+$k_n=\lceil\e\log n+(\e-\tfrac12)\log\log n\rceil$ gives
+$v(k_n)\asymp1/(n\log n)$, so necessity implies~\eqref{second}.
+Adding $2\e\log\log\log n$ inside the ceiling instead gives a summable
+series. Finitely many initial terms can be modified for positivity
+and monotonicity. The constructions then have equality
+in~\eqref{second} and peak $\e$ in the normalization of
+Theorem~\ref{osc}. Its implication forces the lower limit to be zero.
+This completes the proof of both theorems.
+
+\begin{thebibliography}{9}
+\bibitem{As}
+A. Astronage,
+\href{https://hexagonmath.org/2612.00888v1}
+{\emph{A thin asymptotic basis with sublogarithmic representation function}},
+preprint, 2026.
+\bibitem{Du}
+A. Dubickas,
+\href{https://doi.org/10.37236/13}{\emph{A basis of finite and infinite sets
+with small representation function}},
+Electronic Journal of Combinatorics 19 (2012), no.~1, P6.
+\bibitem{Fa}
+C. Fang,
+\href{https://hexagonmath.org/2612.01527v1}
+{\emph{Prescribed logarithmic limits for additive representations in
+Erd\H{o}s problem 66}}, preprint, 2026.
+\bibitem{FP}
+R. Fern\'andez and A. Procacci,
+\href{https://arxiv.org/abs/math-ph/0605041}{\emph{Cluster expansion
+for abstract polymer models. New bounds from an old approach}},
+Communications in Mathematical Physics 274 (2007), 123--140.
+\bibitem{Lo}
+J. Lopez,
+\href{https://github.com/Javilop/erdos-28-random-bases/tree/1c08016c9534c83cc12da4474d4c190679ccc0a8}
+{\emph{Sharp upper envelopes for independent random additive bases
+of order two}}, 2026, revision 1c08016.
+\end{thebibliography}
+\end{document}

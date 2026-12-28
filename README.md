@@ -1,5 +1,7 @@
 # Sharp upper envelopes for independent random additive bases of order two
 
+**Follow-up on dependent sampling, 28 December 2026.** [The new paper](dependence/paper.pdf) determines the sharp tradeoff between lower and upper logarithmic limits for two classes of dependent laws. It includes a model with exactly one uniform point in each growing interval. [Proof guide and checks](dependence/README.md) · [Second-order boundary](dependence/positive.pdf). The original independent result below remains available at [the reviewed revision](https://github.com/Javilop/erdos-28-random-bases/tree/1c08016c9534c83cc12da4474d4c190679ccc0a8).
+
 [Paper, eight pages](paper.pdf) · [LaTeX source](paper.tex) · [Finite checks](check.py) · [Sources and related work](SOURCES.md)
 
 **Partial result for [Erdős problem 28](https://erdosproblemaday.com/problem/28).** Include each nonnegative integer $i$ independently with a fixed probability $p_i$. Write $r(n)$ for the number of ordered pairs in the resulting set with sum $n$. An equal pair contributes once. The basis event is eventual coverage, $r(n)>0$ for all sufficiently large $n$.

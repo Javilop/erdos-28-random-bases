@@ -1,0 +1,140 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=15pt,headsep=6mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{183455}
+\definecolor{teal}{HTML}{006660}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdfauthor={Javi Lopez},pdftitle={The second-order boundary at a positive logarithmic floor}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Supplement to Sharp logarithmic oscillations}
+\fancyhead[R]{\small\color{navy}28 December 2026}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{S\arabic{theorem}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\e}{\mathrm e}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cP}{\mathcal P}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}The second-order boundary at a\\[2pt]
+positive logarithmic floor\par}
+\medskip
+{\small Supplement to \emph{Sharp logarithmic oscillations for dependent random additive bases}\\
+Javi Lopez \quad 28 December 2026\\
+Mathematical development and drafting by Astra (OpenAI Codex)}
+\end{center}
+
+We use the notation and estimates of the main paper. The law belongs
+to one of the classes in its Theorem~2. Thus either a bounded-degree
+dependency graph is allowed with $p_i=O((\log i)^{-1/2})$, or independent
+blocks with at most one point are allowed with $p_i=O((\log i)^{-1})$.
+The ordered count $r(n)$ equals twice the off-diagonal count $Y_n$,
+plus at most one from the diagonal.
+
+Fix $a>0$, set $\ell=\log n$, $l=\log\log n$ and write
+$I(x;m)=m-x+x\log(x/m)$. Let $a<L<b$ be determined by
+$I(a;L)=I(b;L)=1$. For any $u\in\mathbb R$ put
+\[
+  \tau=\frac{\tfrac12-u\log(a/L)}{1-a/L},
+   \qquad
+  v_*(u)=\frac{\tfrac12-(1-b/L)\tau}{\log(b/L)} .
+\]
+In particular $v_*$ is a strictly increasing affine function.
+
+\begin{theorem}\label{positive}
+In each of the two classes, some law meets
+\begin{equation}\label{band}
+       a\ell+u l\ \le\ r(n)/2\ \le\ b\ell+v l
+       \qquad\text{eventually}
+\end{equation}
+with positive probability if and only if $v>v_*(u)$. When possible
+the bounds can hold almost surely. Moreover a single law for each $u$
+attains almost surely
+\[
+ \liminf_{n\to\infty}\frac{r(n)/2-a\ell}{l}=u,\qquad
+ \limsup_{n\to\infty}\frac{r(n)/2-b\ell}{l}=v_*(u).
+\]
+Thus equality is allowed for the limits although the eventual band at
+equality fails. Both attainment statements permit one uniform point per
+interval in class $\cP$.
+\end{theorem}
+
+\paragraph{Balancing the tails.}
+Set $m_n=L\ell+\tau l$, $A_n=a\ell+u l$, $B_n=b\ell+v_*(u)l$.
+For $d=a$ or $b$ and fixed $t$ one has
+\begin{equation}\label{expansion}
+ I(d\ell+t l+O(1);m_n+O(1))
+  =\ell+\big[t\log(d/L)+(1-d/L)\tau\big]l+O(1).
+\end{equation}
+This follows by homogeneity and Taylor expansion with remainder
+$O(l^2/\ell)$. For the two endpoints $A_n,B_n$ the bracket equals
+$1/2$ in both cases. The other factor $(\log n)^{-1/2}$ in the
+probability of a short window comes from Fourier inversion.
+
+\paragraph{Necessity.}
+The mass bound $B(2N)=O(\sqrt{N\log N})$ may be assumed on all dyadic
+blocks, since otherwise the upper bound already fails almost surely by
+Section~4 of the main paper. Use the retained odd targets of that section
+with $\mu_n=O(\ell)$, $Q_n=O(1)$ and the window length $h$ of Lemma~2.
+There are $\gg N$ retained targets in $[N,2N)$.
+
+If $\mu_n\le a\ell/2$, the ordinary window of radius $\ell^{2/3}$ around
+the mean lies strictly below $A_n$ and has probability $1-o(1)$.
+For $a\ell/2<\mu_n\le m_n$, use the short window $[s,s+h)$ starting
+at $s=\min(\lfloor\mu_n\rfloor,\lfloor A_n\rfloor-h)$.
+Every outcome in it lies below $A_n$. For $\mu_n>m_n$ take the short
+window starting at $s=\max(\lceil\mu_n\rceil,\lfloor B_n\rfloor+1)$,
+strictly above $B_n$. In either short window $s\asymp\mu_n\asymp\ell$
+and the rate $I(s;\mu_n)$ is at most $\ell+l/2+O(1)$.
+Indeed if $s$ rounds the mean the rate is $O(1)$, and otherwise
+moving the mean to $m_n$ can only increase the rate, so
+\eqref{expansion} applies.
+
+Lemma~2 therefore gives a probability $\gg1/(n\log n)$.
+The weighted second moment in Section~4 with
+$c_N=c/(N\log N)$ for small $c>0$ now gives infinitely many violations
+almost surely. This includes $v=v_*(u)$ since $r(n)/2=Y_n$ on odd
+targets. It proves necessity in~\eqref{band}.
+
+\paragraph{Attainment.}
+Take $h_i=L\log i+\tau\log\log i$ for large $i$, adjusting a finite
+prefix to be positive and nondecreasing. Apply both constructions of
+Section~6. Since $0\le h_n-h_i\ll\log(n/i)$ for $1\le i<n$ by
+differentiation on the tail, the convolution formula and integral
+estimates of that section give $\mu_n=m_n+O(1)$. Indeed, bound each
+$\sqrt{h_i h_{n-i}}$ between $h_{\min(i,n-i)}$ and $h_n$.
+In both constructions $Q_n=o(1)$ and the one-target expansion has $J=1$.
+
+For an integer $k\asymp\ell$ with $x=k/\mu_n$ bounded above and
+away from zero and one, the same Cauchy estimate as in Section~6 gives
+\[
+ \Prob(Y_n=s)\ll x^{-s}\e^{\mu_n(x-1)}
+ \int_{-\pi}^{\pi}\exp\big(-k(1-\cos\theta)\big)\,d\theta
+ \ll k^{-1/2} x^{-s}\e^{\mu_n(x-1)} .
+\]
+Sum the geometric series over $s\le k$ when $x<1$ and over $s\ge k$
+when $x>1$. The relevant tail is $O(k^{-1/2}\exp(-I(k;\mu_n)))$.
+
+For fixed $\eta>0$ the lower threshold $a\ell+(u-\eta)l$ and the upper
+threshold $b\ell+(v_*(u)+\eta)l$ both give a bracket strictly above
+$1/2$ in~\eqref{expansion}. The bounded shifts due to rounding and the
+diagonal make no difference. Each violation probability is therefore
+$O(1/(n(\log n)^{1+c_\eta}))$ with $c_\eta>0$.
+Borel--Cantelli, followed by $\eta\downarrow0$, gives the asserted
+lower and upper limit inequalities.
+
+Equality follows from necessity in~\eqref{band} and the strict increase
+of $v_*$, by using countably many fixed stricter bounds. A strictly larger
+lower limit permits an increase of $u$ and then a small increase of
+the upper coefficient still below the new boundary. A strictly smaller
+upper limit permits small decreases of both coefficients with the upper
+one still below the boundary. Finally, for any prescribed $v>v_*(u)$,
+first increase $u$ slightly while maintaining this strict inequality.
+The construction for that increased value meets~\eqref{band} almost surely.
+\hfill$\square$
+\end{document}
