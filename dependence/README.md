@@ -25,6 +25,38 @@ Normalize by $2\log n$. For each $a\ge 0$, let $I(x;L)=L-x+x\log(x/L)$ with $I(0
 2. Section 3 controls probabilities of short intervals of levels, including periodic laws. Section 4 handles pairs of targets that remain highly correlated. Section 5 proves the lower obstructions. Section 6 constructs the examples.
 3. For the supplement, Lemma 2 and Sections 4 and 6 of the main paper suffice.
 
+## Three details of the proof
+
+**Independence in Section 2.** Class $\mathcal G$ assumes independence of the *vectors* on any two disjoint finite site sets with no edge between them. In the graph $H$ on matching edges, two vertices are adjacent when their endpoints overlap or are linked by a site edge. Hence disjoint groups with no edges between them use disjoint endpoint sets with no site edges across groups. The site vector for one group is therefore independent of the vector on the union of all remaining groups. Repeating this argument gives mutual independence of the groups, also after taking the products $U_e$. This proves factorization over components of any induced subgraph. For the greedy independent set $I$ outside the closed neighborhood of $T$, it gives $q(T\cup I)=q(T)\prod_{e\in I}q_e$ even if the variables in $T$ are dependent.
+
+Pairwise independence alone would be insufficient. Two independent fair bits and their sum modulo two are pairwise independent, yet all three cannot equal one.
+
+**The index in Lemma 2.** Choose $j_0(n)$ maximizing $\lambda_{nj}$, breaking ties by the smallest index. Under the hypothesis $Q_n=O(1)$ we have $\sum_{j=1}^J j\lambda_{nj}=\mu_n+O(1)$. Since $\sum_{j=1}^J j=J(J+1)/2$ and $\mu_n\to\infty$, eventually $\lambda_{n j_0(n)}\ge\mu_n/[J(J+1)]$. Split the sequence into the finitely many subsequences with fixed $j_0$. On each infinite subsequence the window length $h=\operatorname{lcm}(1,\ldots,J)$ is divisible by $j_0$. The window sum vanishes at each nontrivial $j_0$-th root of unity. At angular distance $u$ from such a root the integrand is $O(|u|e^{-c\mu_n u^2})$, giving $O(\mu_n^{-1})$ on each such arc. The arc at zero gives the same normalized limit on every subsequence,
+
+$$
+\sqrt{2\pi K''(t)}\,\Pr_t(s\le Y_n<s+h)\longrightarrow h.
+$$
+
+This proves convergence along the full sequence even if $j_0(n)$ keeps changing.
+
+**The strict prefix bound in Section 6.** The [EPAD review](https://erdosproblemaday.com/submission/tuwcxb) reports a near equality in a finite test. In the uniform interval construction put $F(N)=\sum_{i=1}^N w_i$ using the prescribed reference weights. Set $d_0=0$ and $d_j=\min\{N:F(N)\ge j\}$ for $j\ge1$. Write $R(N)=|A\cap[1,N]|-F(N)$.
+
+For $d_{j-1}\le N<d_j$ the count is $j-1$ or $j$ and $j-1\le F(N)<j$. Since all weights are positive, $F(N)=j-1$ forces $N=d_{j-1}$, when the count is $j-1$. Thus every sample satisfies $|R(N)|<1$ at every $N$. Almost surely,
+
+$$
+\limsup_{N\to\infty} R(N)=1,\qquad \liminf_{N\to\infty} R(N)=-1.
+$$
+
+Indeed, write $\ell_j=d_j-d_{j-1}$ for the block lengths and $\delta_j=F(d_j)-j$. We have $0\le\delta_j<w_{d_j}\to0$. Since $w_i\asymp\sqrt{\log i/i}$ at infinity, $m\sim F(d_m)\asymp\sqrt{d_m\log d_m}$. Cauchy–Schwarz gives
+
+$$
+\sum_{j=1}^m\frac1{\ell_j}\ge\frac{m^2}{d_m}\longrightarrow\infty.
+$$
+
+Each block selects its first site with probability $1/\ell_j$, independently across blocks. By Borel–Cantelli this happens infinitely often almost surely, and the same holds for the last site. A first-site choice gives $R(d_{j-1}+1)=1-\delta_{j-1}-w_{d_{j-1}+1}$, tending to $1$ along those blocks. A last-site choice gives $R(d_j-1)=-1+w_{d_j}-\delta_j$, tending to $-1$. Thus the strict bound has no uniform positive margin for this law.
+
+In fact the set of subsequential limits is almost surely $[-1,1]$. On blocks with a first-site choice the error decreases from $1+o(1)$ to $-\delta_j$. On blocks with a last-site choice, up to just before the last site, it decreases from $-\delta_{j-1}$ to $-1+o(1)$. The largest downward step on either stretch tends to zero, since it is at most the largest site weight in that block. Both families of stretches occur on the same event of probability one.
+
 ## Local checks
 
 With Python 3.10+ and its standard library, run the following from this directory.
